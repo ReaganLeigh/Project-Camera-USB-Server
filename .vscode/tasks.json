@@ -1,0 +1,48 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Debug with Yocto SDK",
+            "type": "shell",
+            "command": "mkdir -p build && cd build && source /opt/poky/4.0.28/environment-setup-cortexa53-poky-linux && cmake .. && make",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+            
+          
+        },
+        
+        {
+            "label": "build clean",
+            "type": "shell",
+            "command": "rm -rf build"
+        },
+
+        {
+            "label": "Build Release with Yocto SDK",
+            "type": "shell",
+            "command": "mkdir -p build && cd build && source /opt/poky/4.0.28/environment-setup-cortexa53-poky-linux && cmake -DCMAKE_BUILD_TYPE=Release .. && make"
+        },
+        
+        {
+            "label": "Deploy to Odroid and start gdbserver",
+            "isBackground": true,
+            "type": "shell",
+            "command": "sh",
+            "problemMatcher": {
+                "base": "$gcc",
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "Deploying on Target",
+                    "endsPattern": "Starting gdbserver on Target"
+                }
+            },
+            "args": [
+                "./odroid-deploy-gdbserver.sh"
+            ]
+        }
+    ]
+}

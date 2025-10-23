@@ -1,0 +1,206 @@
+The target system is: Linux -  - aarch64
+The host system is: Linux - 4.18.0-553.79.1.el8_10.x86_64 - x86_64
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++ -mcpu=cortex-a53;-march=armv8-a+crc;-mbranch-protection=standard;-fstack-protector-strong;-O2;-D_FORTIFY_SOURCE=2;-Wformat;-Wformat-security;-Werror=format-security;--sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux
+Build flags: ;-O2;-pipe;-g;-feliminate-unused-debug-types;
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+
+The CXX compiler identification is GNU, found in "/home/etudiant/server/build/CMakeFiles/3.22.3/CompilerIdCXX/a.out"
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: /home/etudiant/server/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_d3994/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_d3994.dir/build.make CMakeFiles/cmTC_d3994.dir/build
+gmake[1]: Entering directory '/home/etudiant/server/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o
+/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++   -mcpu=cortex-a53 -march=armv8-a+crc -mbranch-protection=standard -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux   -O2 -g -feliminate-unused-debug-types     -v -o CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o -c /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp
+Using built-in specs.
+COLLECT_GCC=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++
+Target: aarch64-poky-linux
+Configured with: ../../../../../../work-shared/gcc-11.5.0-r0/gcc-11.5.0/configure --build=x86_64-linux --host=x86_64-pokysdk-linux --target=aarch64-poky-linux --prefix=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr --exec_prefix=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr --bindir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux --sbindir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux --libexecdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux --datadir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share --sysconfdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/etc --sharedstatedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/com --localstatedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/var --libdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux --includedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/include --oldincludedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/include --infodir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share/info --mandir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share/man --disable-silent-rules --disable-dependency-tracking --with-libtool-sysroot=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot --with-gnu-ld --enable-shared --enable-languages=c,c++ --enable-threads=posix --enable-multilib --enable-default-pie --enable-c99 --enable-long-long --enable-symvers=gnu --enable-libstdcxx-pch --program-prefix=aarch64-poky-linux- --without-local-prefix --disable-install-libiberty --disable-libssp --enable-libitm --enable-lto --disable-bootstrap --with-system-zlib --with-linker-hash-style=gnu --enable-linker-build-id --with-ppl=no --with-cloog=no --enable-checking=release --enable-cheaders=c_global --without-isl --with-gxx-include-dir=/not/exist/usr/include/c++/11.5.0 --with-build-time-tools=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot-native/usr/aarch64-poky-linux/bin --with-sysroot=/not/exist --with-build-sysroot=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot --with-plugin-ld=ld --enable-poison-system-directories --disable-static --enable-nls --with-glibc-version=2.28 --enable-initfini-array --enable-__cxa_atexit
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 11.5.0 (GCC) 
+COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_d3994.dir/'
+ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/cc1plus -quiet -v -isysroot /opt/poky/4.0.28/sysroots/cortexa53-poky-linux -D_GNU_SOURCE -D _FORTIFY_SOURCE=2 /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_d3994.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cortex-a53 -march=armv8-a+crc -mbranch-protection=standard -mlittle-endian -mabi=lp64 -g -O2 -O2 -Wformat=1 -Wformat-security -Werror=format-security -version -fstack-protector-strong -feliminate-unused-debug-types -o /tmp/cc41payv.s
+GNU C++17 (GCC) version 11.5.0 (aarch64-poky-linux)
+	compiled by GNU C version 11.5.0, GMP version 6.2.1, MPFR version 4.1.1, MPC version 1.2.1, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring nonexistent directory "/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/include"
+ignoring nonexistent directory "/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/local/include"
+ignoring nonexistent directory "/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/../../../../../aarch64-poky-linux/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/backward
+ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include
+ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/
+End of search list.
+GNU C++17 (GCC) version 11.5.0 (aarch64-poky-linux)
+	compiled by GNU C version 11.5.0, GMP version 6.2.1, MPFR version 4.1.1, MPC version 1.2.1, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+Compiler executable checksum: f9b092b3122b59b2bb96f2f08690706e
+COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_d3994.dir/'
+ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/as -v --gdwarf-5 -EL -march=armv8-a+crc -march=armv8-a+crc -mabi=lp64 -o CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc41payv.s
+GNU assembler version 2.38 (aarch64-poky-linux) using BFD version (GNU Binutils) 2.38.20220708
+COMPILER_PATH=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/
+LIBRARY_PATH=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/
+COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.'
+Linking CXX executable cmTC_d3994
+/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d3994.dir/link.txt --verbose=1
+/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++   -mcpu=cortex-a53 -march=armv8-a+crc -mbranch-protection=standard -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux  -O2 -g -feliminate-unused-debug-types   -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed  -Wl,-z,relro,-z,now -v CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_d3994 
+Using built-in specs.
+COLLECT_GCC=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++
+COLLECT_LTO_WRAPPER=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/lto-wrapper
+Target: aarch64-poky-linux
+Configured with: ../../../../../../work-shared/gcc-11.5.0-r0/gcc-11.5.0/configure --build=x86_64-linux --host=x86_64-pokysdk-linux --target=aarch64-poky-linux --prefix=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr --exec_prefix=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr --bindir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux --sbindir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux --libexecdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux --datadir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share --sysconfdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/etc --sharedstatedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/com --localstatedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/var --libdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux --includedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/include --oldincludedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/include --infodir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share/info --mandir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share/man --disable-silent-rules --disable-dependency-tracking --with-libtool-sysroot=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot --with-gnu-ld --enable-shared --enable-languages=c,c++ --enable-threads=posix --enable-multilib --enable-default-pie --enable-c99 --enable-long-long --enable-symvers=gnu --enable-libstdcxx-pch --program-prefix=aarch64-poky-linux- --without-local-prefix --disable-install-libiberty --disable-libssp --enable-libitm --enable-lto --disable-bootstrap --with-system-zlib --with-linker-hash-style=gnu --enable-linker-build-id --with-ppl=no --with-cloog=no --enable-checking=release --enable-cheaders=c_global --without-isl --with-gxx-include-dir=/not/exist/usr/include/c++/11.5.0 --with-build-time-tools=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot-native/usr/aarch64-poky-linux/bin --with-sysroot=/not/exist --with-build-sysroot=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot --with-plugin-ld=ld --enable-poison-system-directories --disable-static --enable-nls --with-glibc-version=2.28 --enable-initfini-array --enable-__cxa_atexit
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 11.5.0 (GCC) 
+COMPILER_PATH=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/
+LIBRARY_PATH=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/
+COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'cmTC_d3994' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_d3994.'
+ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/collect2 -plugin /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/liblto_plugin.so -plugin-opt=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cczQJxst.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux --build-id --eh-frame-hdr --hash-style=gnu -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux -pie -o cmTC_d3994 /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/Scrt1.o /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crti.o /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtbeginS.o -L/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0 -L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib -L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0 -L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib -O1 --hash-style=gnu --as-needed -z relro -z now CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtendS.o /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crtn.o
+COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'cmTC_d3994' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_d3994.'
+gmake[1]: Leaving directory '/home/etudiant/server/build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed CXX implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0]
+    add: [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux]
+    add: [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/backward]
+    add: [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include]
+    add: [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed]
+    add: [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/]
+  end of search list found
+  collapse include dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0] ==> [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0]
+  collapse include dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux] ==> [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux]
+  collapse include dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/backward] ==> [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/backward]
+  collapse include dir [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include] ==> [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include]
+  collapse include dir [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed] ==> [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed]
+  collapse include dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/] ==> [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include]
+  implicit include dirs: [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/backward;/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include;/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include]
+
+
+Parsed CXX implicit link information from above output:
+  link line regex: [^( *|.*[/\])(aarch64-poky-linux-ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/etudiant/server/build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_d3994/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_d3994.dir/build.make CMakeFiles/cmTC_d3994.dir/build]
+  ignore line: [gmake[1]: Entering directory '/home/etudiant/server/build/CMakeFiles/CMakeTmp']
+  ignore line: [Building CXX object CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o]
+  ignore line: [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++   -mcpu=cortex-a53 -march=armv8-a+crc -mbranch-protection=standard -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux   -O2 -g -feliminate-unused-debug-types     -v -o CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o -c /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++]
+  ignore line: [Target: aarch64-poky-linux]
+  ignore line: [Configured with: ../../../../../../work-shared/gcc-11.5.0-r0/gcc-11.5.0/configure --build=x86_64-linux --host=x86_64-pokysdk-linux --target=aarch64-poky-linux --prefix=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr --exec_prefix=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr --bindir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux --sbindir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux --libexecdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux --datadir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share --sysconfdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/etc --sharedstatedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/com --localstatedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/var --libdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux --includedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/include --oldincludedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/include --infodir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share/info --mandir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share/man --disable-silent-rules --disable-dependency-tracking --with-libtool-sysroot=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot --with-gnu-ld --enable-shared --enable-languages=c,c++ --enable-threads=posix --enable-multilib --enable-default-pie --enable-c99 --enable-long-long --enable-symvers=gnu --enable-libstdcxx-pch --program-prefix=aarch64-poky-linux- --without-local-prefix --disable-install-libiberty --disable-libssp --enable-libitm --enable-lto --disable-bootstrap --with-system-zlib --with-linker-hash-style=gnu --enable-linker-build-id --with-ppl=no --with-cloog=no --enable-checking=release --enable-cheaders=c_global --without-isl --with-gxx-include-dir=/not/exist/usr/include/c++/11.5.0 --with-build-time-tools=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot-native/usr/aarch64-poky-linux/bin --with-sysroot=/not/exist --with-build-sysroot=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot --with-plugin-ld=ld --enable-poison-system-directories --disable-static --enable-nls --with-glibc-version=2.28 --enable-initfini-array --enable-__cxa_atexit]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 11.5.0 (GCC) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_d3994.dir/']
+  ignore line: [ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/cc1plus -quiet -v -isysroot /opt/poky/4.0.28/sysroots/cortexa53-poky-linux -D_GNU_SOURCE -D _FORTIFY_SOURCE=2 /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_d3994.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cortex-a53 -march=armv8-a+crc -mbranch-protection=standard -mlittle-endian -mabi=lp64 -g -O2 -O2 -Wformat=1 -Wformat-security -Werror=format-security -version -fstack-protector-strong -feliminate-unused-debug-types -o /tmp/cc41payv.s]
+  ignore line: [GNU C++17 (GCC) version 11.5.0 (aarch64-poky-linux)]
+  ignore line: [	compiled by GNU C version 11.5.0  GMP version 6.2.1  MPFR version 4.1.1  MPC version 1.2.1  isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring nonexistent directory "/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/include"]
+  ignore line: [ignoring nonexistent directory "/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/local/include"]
+  ignore line: [ignoring nonexistent directory "/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/../../../../../aarch64-poky-linux/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0]
+  ignore line: [ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux]
+  ignore line: [ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/backward]
+  ignore line: [ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include]
+  ignore line: [ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed]
+  ignore line: [ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/]
+  ignore line: [End of search list.]
+  ignore line: [GNU C++17 (GCC) version 11.5.0 (aarch64-poky-linux)]
+  ignore line: [	compiled by GNU C version 11.5.0  GMP version 6.2.1  MPFR version 4.1.1  MPC version 1.2.1  isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [Compiler executable checksum: f9b092b3122b59b2bb96f2f08690706e]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_d3994.dir/']
+  ignore line: [ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/as -v --gdwarf-5 -EL -march=armv8-a+crc -march=armv8-a+crc -mabi=lp64 -o CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc41payv.s]
+  ignore line: [GNU assembler version 2.38 (aarch64-poky-linux) using BFD version (GNU Binutils) 2.38.20220708]
+  ignore line: [COMPILER_PATH=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/]
+  ignore line: [LIBRARY_PATH=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.']
+  ignore line: [Linking CXX executable cmTC_d3994]
+  ignore line: [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d3994.dir/link.txt --verbose=1]
+  ignore line: [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++   -mcpu=cortex-a53 -march=armv8-a+crc -mbranch-protection=standard -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux  -O2 -g -feliminate-unused-debug-types   -Wl -O1 -Wl --hash-style=gnu -Wl --as-needed  -Wl -z relro -z now -v CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_d3994 ]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++]
+  ignore line: [COLLECT_LTO_WRAPPER=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/lto-wrapper]
+  ignore line: [Target: aarch64-poky-linux]
+  ignore line: [Configured with: ../../../../../../work-shared/gcc-11.5.0-r0/gcc-11.5.0/configure --build=x86_64-linux --host=x86_64-pokysdk-linux --target=aarch64-poky-linux --prefix=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr --exec_prefix=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr --bindir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux --sbindir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux --libexecdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux --datadir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share --sysconfdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/etc --sharedstatedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/com --localstatedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/var --libdir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux --includedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/include --oldincludedir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/include --infodir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share/info --mandir=/usr/local/oe-sdk-hardcoded-buildpath/sysroots/x86_64-pokysdk-linux/usr/share/man --disable-silent-rules --disable-dependency-tracking --with-libtool-sysroot=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot --with-gnu-ld --enable-shared --enable-languages=c,c++ --enable-threads=posix --enable-multilib --enable-default-pie --enable-c99 --enable-long-long --enable-symvers=gnu --enable-libstdcxx-pch --program-prefix=aarch64-poky-linux- --without-local-prefix --disable-install-libiberty --disable-libssp --enable-libitm --enable-lto --disable-bootstrap --with-system-zlib --with-linker-hash-style=gnu --enable-linker-build-id --with-ppl=no --with-cloog=no --enable-checking=release --enable-cheaders=c_global --without-isl --with-gxx-include-dir=/not/exist/usr/include/c++/11.5.0 --with-build-time-tools=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot-native/usr/aarch64-poky-linux/bin --with-sysroot=/not/exist --with-build-sysroot=/home/etudiant/labo1/poky/build/tmp/work/x86_64-nativesdk-pokysdk-linux/gcc-cross-canadian-aarch64/11.5.0-r0/recipe-sysroot --with-plugin-ld=ld --enable-poison-system-directories --disable-static --enable-nls --with-glibc-version=2.28 --enable-initfini-array --enable-__cxa_atexit]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 11.5.0 (GCC) ]
+  ignore line: [COMPILER_PATH=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/]
+  ignore line: [LIBRARY_PATH=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/:/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-a53' '-march=armv8-a+crc' '-mbranch-protection=standard' '-fstack-protector-strong' '-O2' '-D' '_FORTIFY_SOURCE=2' '-Wformat=1' '-Wformat-security' '-Werror=format-security' '-O2' '-g' '-feliminate-unused-debug-types' '-v' '-o' 'cmTC_d3994' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_d3994.']
+  link line: [ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/collect2 -plugin /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/liblto_plugin.so -plugin-opt=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cczQJxst.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux --build-id --eh-frame-hdr --hash-style=gnu -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux -pie -o cmTC_d3994 /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/Scrt1.o /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crti.o /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtbeginS.o -L/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0 -L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib -L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0 -L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib -O1 --hash-style=gnu --as-needed -z relro -z now CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtendS.o /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crtn.o]
+    arg [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/collect2] ==> ignore
+    arg [-plugin] ==> ignore
+    arg [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/liblto_plugin.so] ==> ignore
+    arg [-plugin-opt=/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/libexec/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/lto-wrapper] ==> ignore
+    arg [-plugin-opt=-fresolution=/tmp/cczQJxst.res] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [--sysroot=/opt/poky/4.0.28/sysroots/cortexa53-poky-linux] ==> ignore
+    arg [--build-id] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [--hash-style=gnu] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib/ld-linux-aarch64.so.1] ==> ignore
+    arg [-X] ==> ignore
+    arg [-EL] ==> ignore
+    arg [-maarch64linux] ==> ignore
+    arg [-pie] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_d3994] ==> ignore
+    arg [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/Scrt1.o] ==> obj [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/Scrt1.o]
+    arg [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crti.o] ==> obj [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crti.o]
+    arg [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtbeginS.o] ==> obj [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtbeginS.o]
+    arg [-L/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0] ==> dir [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0]
+    arg [-L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib] ==> dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib]
+    arg [-L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0] ==> dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0]
+    arg [-L/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib] ==> dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib]
+    arg [-O1] ==> ignore
+    arg [--hash-style=gnu] ==> ignore
+    arg [--as-needed] ==> ignore
+    arg [-zrelro] ==> ignore
+    arg [-znow] ==> ignore
+    arg [CMakeFiles/cmTC_d3994.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+    arg [-lstdc++] ==> lib [stdc++]
+    arg [-lm] ==> lib [m]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [-lc] ==> lib [c]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtendS.o] ==> obj [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtendS.o]
+    arg [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crtn.o] ==> obj [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crtn.o]
+  collapse library dir [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0] ==> [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0]
+  collapse library dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib] ==> [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib]
+  collapse library dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0] ==> [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0]
+  collapse library dir [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib] ==> [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib]
+  implicit libs: [stdc++;m;gcc_s;gcc;c;gcc_s;gcc]
+  implicit objs: [/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/Scrt1.o;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crti.o;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtbeginS.o;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0/crtendS.o;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/crtn.o]
+  implicit dirs: [/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/lib;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib/aarch64-poky-linux/11.5.0;/opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/lib]
+  implicit fwks: []
+
+

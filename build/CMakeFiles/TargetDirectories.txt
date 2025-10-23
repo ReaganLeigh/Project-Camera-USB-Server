@@ -1,0 +1,3 @@
+/home/etudiant/server/build/CMakeFiles/serveur.dir
+/home/etudiant/server/build/CMakeFiles/edit_cache.dir
+/home/etudiant/server/build/CMakeFiles/rebuild_cache.dir

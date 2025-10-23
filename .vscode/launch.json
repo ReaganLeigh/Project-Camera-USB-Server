@@ -8,7 +8,7 @@
             "name": "(gdb) Launch",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/prog",
+            "program": "${workspaceFolder}/build/serveur",
             "preLaunchTask": "Deploy to Odroid and start gdbserver",
             "args": [],
             "stopAtEntry": true,

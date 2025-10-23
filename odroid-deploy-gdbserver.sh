@@ -1,8 +1,8 @@
 #!/bin/bash
 readonly TARGET_IP="192.168.7.2"
 readonly TARGET_PORT="3000"
-readonly PROGRAM="prog"
-readonly PROGRAM_PATH="build/prog"
+readonly PROGRAM="serveur"
+readonly PROGRAM_PATH="build/serveur"
 readonly TARGET_DIR="/home/root"
 
 # Necessary for beginning pattern recognition by VS Code

@@ -1,9 +1,7 @@
 CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /home/etudiant/server/src/serveur.cpp \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/stdc-predef.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/iostream \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/c++config.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/os_defines.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/arpa/inet.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/features.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/features-time64.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/wordsize.h \
@@ -15,8 +13,75 @@ CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/gnu/stubs.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/gnu/stubs-64.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/gnu/stubs-lp64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/netinet/in.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/stdint-uintn.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/typesizes.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/typesizes-64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/time64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/sys/socket.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_iovec.h \
+ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include/stddef.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/socket.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/sys/types.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/clock_t.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/clockid_t.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/time_t.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/timer_t.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/stdint-intn.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/endian.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/endian.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/endian-64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/endianness.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/endianness-64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/byteswap.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/uintn-identity.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/sys/select.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/select.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/sigset_t.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/__sigset_t.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_timeval.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_timespec.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/select2.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthreadtypes.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthreadtypes-64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/thread-shared-types.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthreadtypes-arch.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthreadtypes-arch-64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/atomic_wide_counter.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/struct_mutex.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/struct_rwlock.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/struct_rwlock-64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/socket_type.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/sockaddr.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/socket.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm-generic/socket.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/linux/posix_types.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/linux/stddef.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/posix_types.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/posix_types-64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm-generic/posix_types.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/bitsperlong.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/bitsperlong-64.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm-generic/bitsperlong.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/sockios.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm-generic/sockios.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_osockaddr.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/socket2.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/in.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/cstring \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/c++config.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/os_defines.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/cpu_defines.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/pstl/pstl_config.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/string.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/libc-header-start.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/locale_t.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/__locale_t.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/strings.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/strings_fortified.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/string_fortified.h \
+ /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/iostream \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/ostream \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/ios \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/iosfwd \
@@ -25,11 +90,9 @@ CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/bits/postypes.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/cwchar \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/wchar.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/libc-header-start.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/floatn.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/floatn-64.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/floatn-common.h \
- /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include/stddef.h \
  /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include/stdarg.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/wchar.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/wint_t.h \
@@ -37,8 +100,6 @@ CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/__mbstate_t.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/__FILE.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/FILE.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/locale_t.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/__locale_t.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/wchar2-decl.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/wchar2.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/exception \
@@ -70,12 +131,6 @@ CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/cstdint \
  /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include/stdint.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/stdint.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/typesizes.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/typesizes-64.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/time64.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/stdint-intn.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/stdint-uintn.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/bits/localefwd.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/c++locale.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/clocale \
@@ -83,42 +138,22 @@ CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/locale.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/cctype \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/ctype.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/endian.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/endian-64.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/endianness.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/endianness-64.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/bits/ios_base.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/ext/atomicity.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/gthr.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/gthr-default.h \
  /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed/pthread.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/sched.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/time_t.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_timespec.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/sched.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_sched_param.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/cpu-set.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/time.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/time.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/timex.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_timeval.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/clock_t.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_tm.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/clockid_t.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/timer_t.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_itimerspec.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthreadtypes.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthreadtypes-64.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/thread-shared-types.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthreadtypes-arch.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthreadtypes-arch-64.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/atomic_wide_counter.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/struct_mutex.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/struct_rwlock.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/struct_rwlock-64.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/setjmp.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/setjmp-64.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/__sigset_t.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct___jmp_buf_tag.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/pthread_stack_min-dynamic.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/aarch64-poky-linux/bits/atomic_word.h \
@@ -146,14 +181,6 @@ CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/stdlib.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/waitflags.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/waitstatus.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/sys/types.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/endian.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/byteswap.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/uintn-identity.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/sys/select.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/select.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/sigset_t.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/select2.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/alloca.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/stdlib-bsearch.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/stdlib-float.h \
@@ -198,28 +225,6 @@ CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/bits/ostream.tcc \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/istream \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/bits/istream.tcc \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/sys/socket.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_iovec.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/socket.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/socket_type.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/sockaddr.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/socket.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm-generic/socket.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/linux/posix_types.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/linux/stddef.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/posix_types.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/posix_types-64.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm-generic/posix_types.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/bitsperlong.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/bitsperlong-64.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm-generic/bitsperlong.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm/sockios.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/asm-generic/sockios.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/types/struct_osockaddr.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/socket2.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/netinet/in.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/in.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/arpa/inet.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/unistd.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/posix_opt.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/environments.h \
@@ -227,9 +232,4 @@ CMakeFiles/serveur.dir/src/serveur.cpp.o: \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/getopt_posix.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/getopt_core.h \
  /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/unistd.h \
- /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed/bits/unistd_ext.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/c++/11.5.0/cstring \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/string.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/strings.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/strings_fortified.h \
- /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/usr/include/bits/string_fortified.h
+ /opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/lib/aarch64-poky-linux/gcc/aarch64-poky-linux/11.5.0/include-fixed/bits/unistd_ext.h

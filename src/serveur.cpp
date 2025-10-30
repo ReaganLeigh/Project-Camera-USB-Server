@@ -4,6 +4,7 @@
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <opencv2/opencv.hpp>
 
 constexpr int SERVER_PORT{4099};
 constexpr int BUFFER_SIZE{2};

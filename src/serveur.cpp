@@ -5,79 +5,83 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+constexpr int SERVER_PORT{4099};
+constexpr int BUFFER_SIZE{2};
+constexpr int BACKLOG{1};
+
 int main() {
   // Create socket
-  int server_fd = socket(AF_INET, SOCK_STREAM, 0);
-  if (server_fd == -1) {
+  int serverFd = socket(AF_INET, SOCK_STREAM, 0);
+  if (serverFd == -1) {
     std::cerr << "Socket creation failed" << std::endl;
     return 1;
   }
 
   // Set SO_REUSEADDR to avoid bind errors
-  int opt = 1;
-  if (setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
+  int opt{1};
+  if (setsockopt(serverFd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
     std::cerr << "setsockopt failed" << std::endl;
-    close(server_fd);
+    close(serverFd);
     return 1;
   }
 
   // Configure address
-  struct sockaddr_in address;
+  sockaddr_in address{};
   address.sin_family = AF_INET;
   address.sin_addr.s_addr = INADDR_ANY;
-  address.sin_port = htons(4099);
+  address.sin_port = htons(SERVER_PORT);
 
-  // Bind socket to port 4099
-  if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0) {
+  // Bind socket to port
+  if (bind(serverFd, (sockaddr *)&address, sizeof(address)) < 0) {
     std::cerr << "Bind failed" << std::endl;
-    close(server_fd);
+    close(serverFd);
     return 1;
   }
 
   // Listen for connections
-  if (listen(server_fd, 1) < 0) {
+  if (listen(serverFd, BACKLOG) < 0) {
     std::cerr << "Listen failed" << std::endl;
-    close(server_fd);
+    close(serverFd);
     return 1;
   }
 
-  std::cout << "Server listening on port 4099..." << std::endl;
+  std::cout << "Server listening on port " << SERVER_PORT << "..." << std::endl;
 
   // Accept client connection
-  int client_socket = accept(server_fd, nullptr, nullptr);
-  if (client_socket < 0) {
+  int clientSocket = accept(serverFd, nullptr, nullptr);
+  if (clientSocket < 0) {
     std::cerr << "Accept failed" << std::endl;
-    close(server_fd);
+    close(serverFd);
     return 1;
   }
 
   std::cout << "Client connected" << std::endl;
 
   // Main communication loop
-  char buffer[2] = {0};
+  char buffer[BUFFER_SIZE] = {0};
   while (true) {
     // Receive message from client
-    int bytes_received = recv(client_socket, buffer, 1, 0);
-    if (bytes_received <= 0) {
+    int bytesReceived = recv(clientSocket, buffer, 1, 0);
+    if (bytesReceived <= 0) {
       break;
     }
 
     // Process message
     if (buffer[0] == 'c') {
       // Send 'o' for continue
-      char response = 'o';
-      send(client_socket, &response, 1, 0);
+      const char response = 'o';
+      send(clientSocket, &response, 1, 0);
     } else if (buffer[0] == 'k') {
       // Send 'k' and terminate
-      char response = 'k';
-      send(client_socket, &response, 1, 0);
+      const char response = 'k';
+      send(clientSocket, &response, 1, 0);
       std::cout << "Arrêt demandé" << std::endl;
       break;
     }
   }
 
   // Clean up
-  close(client_socket);
-  close(server_fd);
+  close(clientSocket);
+  close(serverFd);
   return 0;
 }

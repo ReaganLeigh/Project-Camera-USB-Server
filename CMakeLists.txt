@@ -17,5 +17,4 @@ file(GLOB all_SRCS
 # Find OpenCV
 find_package(OpenCV REQUIRED)
 add_executable(serveur src/serveur.cpp)
-include_directories(${OpenCV_INCLUDE_DIRS})
-target_link_libraries(serveur ${OPENCV_LIBRARIES})
+target_link_libraries(serveur ${OpenCV_LIBS})

@@ -15,37 +15,108 @@ constexpr int IMAGE_WIDTH{800};
 constexpr int IMAGE_HEIGHT{600};
 constexpr int CAMERA_ID{0};
 
-bool envoyerImage(int clientSocket, const cv::Mat &image) {
-  // Envoyer les metadonnees de l'image (rows, cols, type)
-  int imageSize{static_cast<int>(image.total() * image.elemSize())};
-  int rows{image.rows};
-  int cols{image.cols};
-  int type{image.type()};
+int CreerSocket() {
+  const int serverFd = socket(AF_INET, SOCK_STREAM, 0);
+  if (serverFd == -1) {
+    std::cerr << "Socket creation failed" << std::endl;
+  }
+  return serverFd;
+}
 
-  // Envoyer rows
-  if (send(clientSocket, &rows, sizeof(rows), 0) != sizeof(rows)) {
+bool ConfigurerSocketReuseAddr(int serverFd) {
+  int opt{1};
+  if (setsockopt(serverFd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
+    std::cerr << "setsockopt failed" << std::endl;
+    return false;
+  }
+  return true;
+}
+
+bool BinderSocket(int serverFd) {
+  sockaddr_in address{};
+  address.sin_family = AF_INET;
+  address.sin_addr.s_addr = INADDR_ANY;
+  address.sin_port = htons(SERVER_PORT);
+
+  if (bind(serverFd, (sockaddr*)&address, sizeof(address)) < 0) {
+    std::cerr << "Bind failed" << std::endl;
+    return false;
+  }
+  return true;
+}
+
+//Fonctions qui sont utiles pour le camera
+bool EcouterConnexions(int serverFd) {
+  if (listen(serverFd, BACKLOG) < 0) {
+    std::cerr << "Listen failed" << std::endl;
+    return false;
+  }
+  std::cout << "Server listening on port " << SERVER_PORT << "..." << std::endl;
+  return true;
+}
+
+int AccepterClient(int serverFd) {
+  const int clientSocket = accept(serverFd, nullptr, nullptr);
+  if (clientSocket < 0) {
+    std::cerr << "Accept failed" << std::endl;
+  } else {
+    std::cout << "Client connected" << std::endl;
+  }
+  return clientSocket;
+}
+
+bool OuvrirCamera(cv::VideoCapture& camera) {
+  camera.open(CAMERA_ID);
+  if (!camera.isOpened()) {
+    std::cerr << "Cannot open camera" << std::endl;
+    return false;
+  }
+  std::cout << "Camera opened successfully" << std::endl;
+  return true;
+}
+
+void ConfigurerResolutionCamera(cv::VideoCapture& camera) {
+  camera.set(cv::CAP_PROP_FRAME_WIDTH, IMAGE_WIDTH);
+  camera.set(cv::CAP_PROP_FRAME_HEIGHT, IMAGE_HEIGHT);
+}
+
+bool CapturerImage(cv::VideoCapture& camera, cv::Mat& frame) {
+  camera >> frame;
+  if (frame.empty()) {
+    std::cerr << "Failed to capture image" << std::endl;
+    return false;
+  }
+  return true;
+}
+
+//Fonctions de transmission de l<age
+bool EnvoyerEntier(int socket, int valeur) {
+  return send(socket, &valeur, sizeof(valeur), 0) == sizeof(valeur);
+}
+
+bool EnvoyerMetadonnees(int clientSocket, const cv::Mat& image) {
+  if (!EnvoyerEntier(clientSocket, image.rows)) {
+    return false;
+  }
+  if (!EnvoyerEntier(clientSocket, image.cols)) {
+    return false;
+  }
+  if (!EnvoyerEntier(clientSocket, image.type())) {
     return false;
   }
 
-  // Envoyer cols
-  if (send(clientSocket, &cols, sizeof(cols), 0) != sizeof(cols)) {
+  const int imageSize = static_cast<int>(image.total() * image.elemSize());
+  if (!EnvoyerEntier(clientSocket, imageSize)) {
     return false;
   }
 
-  // Envoyer type
-  if (send(clientSocket, &type, sizeof(type), 0) != sizeof(type)) {
-    return false;
-  }
+  return true;
+}
 
-  // Envoyer la taille de l'image
-  if (send(clientSocket, &imageSize, sizeof(imageSize), 0) !=
-      sizeof(imageSize)) {
-    return false;
-  }
-
-  // Envoyer les donnees de l'image
+bool EnvoyerDonneesImage(int clientSocket, const cv::Mat& image) {
+  const int imageSize = static_cast<int>(image.total() * image.elemSize());
+  const char* imageData = reinterpret_cast<const char*>(image.data);
   int bytesSent{0};
-  const char *imageData = reinterpret_cast<const char *>(image.data);
 
   while (bytesSent < imageSize) {
     const int result =
@@ -59,119 +130,119 @@ bool envoyerImage(int clientSocket, const cv::Mat &image) {
   return true;
 }
 
+bool EnvoyerImage(int clientSocket, const cv::Mat& image) {
+  if (!EnvoyerMetadonnees(clientSocket, image)) {
+    std::cerr << "Failed to send image metadata" << std::endl;
+    return false;
+  }
+
+  if (!EnvoyerDonneesImage(clientSocket, image)) {
+    std::cerr << "Failed to send image data" << std::endl;
+    return false;
+  }
+
+  return true;
+}
+
+
+//FOnctions de communications entre slicent et serveur
+bool EnvoyerCaractere(int socket, char caractere) {
+  return send(socket, &caractere, 1, 0) == 1;
+}
+
+char RecevoirCaractere(int socket) {
+  char buffer[BUFFER_SIZE] = {0};
+  const int bytesReceived = recv(socket, buffer, 1, 0);
+  if (bytesReceived <= 0) {
+    return '\0';
+  }
+  return buffer[0];
+}
+
+//fonctions de traitement de messages
+
+bool TraiterMessageContinue(int clientSocket, cv::VideoCapture& camera) {
+  cv::Mat frame{};
+  if (!CapturerImage(camera, frame)) {
+    return false;
+  }
+
+  if (!EnvoyerCaractere(clientSocket, 'o')) {
+    std::cerr << "Failed to send response 'o'" << std::endl;
+    return false;
+  }
+
+  if (!EnvoyerImage(clientSocket, frame)) {
+    return false;
+  }
+
+  return true;
+}
+
+bool TraiterMessageKill(int clientSocket) {
+  EnvoyerCaractere(clientSocket, 'k');
+  std::cout << "Arrêt demandé" << std::endl;
+  return false;
+}
+
+
+
 int main() {
-  // Creation du socket
-  int serverFd = socket(AF_INET, SOCK_STREAM, 0);
+  // Creer et configurer le socket
+  const int serverFd = CreerSocket();
   if (serverFd == -1) {
-    std::cerr << "Socket creation failed" << std::endl;
     return 1;
   }
 
-  // Instancie SO_REUSEADDR pour eviter des erreurs bind
-  int opt{1};
-  if (setsockopt(serverFd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
-    std::cerr << "setsockopt failed" << std::endl;
+  if (!ConfigurerSocketReuseAddr(serverFd)) {
     close(serverFd);
     return 1;
   }
 
-  // Configurer les adresses
-  sockaddr_in address{};
-  address.sin_family = AF_INET;
-  address.sin_addr.s_addr = INADDR_ANY;
-  address.sin_port = htons(SERVER_PORT);
-
-  // Bind socket to port
-  if (bind(serverFd, (sockaddr *)&address, sizeof(address)) < 0) {
-    std::cerr << "Bind failed" << std::endl;
+  if (!BinderSocket(serverFd)) {
     close(serverFd);
     return 1;
   }
 
-  // Connection du port
-  if (listen(serverFd, BACKLOG) < 0) {
-    std::cerr << "Listen failed" << std::endl;
+  if (!EcouterConnexions(serverFd)) {
     close(serverFd);
     return 1;
   }
 
-  std::cout << "Server listening on port " << SERVER_PORT << "..." << std::endl;
-
-  // Connection du client
-  int clientSocket = accept(serverFd, nullptr, nullptr);
+  // Accepter le client
+  const int clientSocket = AccepterClient(serverFd);
   if (clientSocket < 0) {
-    std::cerr << "Accept failed" << std::endl;
     close(serverFd);
     return 1;
   }
 
-  std::cout << "Client connected" << std::endl;
-
-  // Ouvrir la camera
-  cv::VideoCapture camera(CAMERA_ID);
-  if (!camera.isOpened()) {
-    std::cerr << "Cannot open camera" << std::endl;
+  // Ouvrir et configurer la caméra
+  cv::VideoCapture camera{};
+  if (!OuvrirCamera(camera)) {
     close(clientSocket);
     close(serverFd);
     return 1;
   }
+  ConfigurerResolutionCamera(camera);
 
-  // Configurer la resolution de la camera
-  camera.set(cv::CAP_PROP_FRAME_WIDTH, IMAGE_WIDTH);
-  camera.set(cv::CAP_PROP_FRAME_HEIGHT, IMAGE_HEIGHT);
+  // Boucle principale de communication
+  bool continuer{true};
+  while (continuer) {
+    const char messageRecu = RecevoirCaractere(clientSocket);
 
-  std::cout << "Camera opened successfully" << std::endl;
-
-  // Main communication loop
-  char buffer[BUFFER_SIZE] = {0};
-  cv::Mat frame{};
-
-  while (true) {
-    std::cout << "Waiting for client message..." << std::endl;
-
-    // Message recu par le client
-    int bytesReceived = recv(clientSocket, buffer, 1, 0);
-    if (bytesReceived <= 0) {
+    if (messageRecu == '\0') {
       std::cout << "Client disconnected" << std::endl;
       break;
     }
 
-    if (buffer[0] == 'c') {
-      std::cout << "Received 'c' - Capturing and sending image" << std::endl;
-
-      // Capturer une image
-      camera >> frame;
-
-      if (frame.empty()) {
-        std::cerr << "Failed to capture image" << std::endl;
-        break;
-      }
-
-      // Envoyer 'o' pour indiquer qu'on va envoyer une image
-      const char response = 'o';
-      if (send(clientSocket, &response, 1, 0) != 1) {
-        std::cerr << "Failed to send response" << std::endl;
-        break;
-      }
-
-      // Envoyer l'image
-      if (!envoyerImage(clientSocket, frame)) {
-        std::cerr << "Failed to send image" << std::endl;
-        break;
-      }
-
-      std::cout << "Image sent successfully" << std::endl;
-
-    } else if (buffer[0] == 'k') {
-      // Envoie de k pour arreter
-      const char response = 'k';
-      send(clientSocket, &response, 1, 0);
-      std::cout << "Arrêt demandé" << std::endl;
-      break;
+    if (messageRecu == 'c') {
+      continuer = TraiterMessageContinue(clientSocket, camera);
+    } else if (messageRecu == 'k') {
+      continuer = TraiterMessageKill(clientSocket);
     }
   }
 
-  // Nettoyer
+  // Nettoyage
   camera.release();
   close(clientSocket);
   close(serverFd);

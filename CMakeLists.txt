@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 project(serveur CXX)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED true)
 
@@ -14,7 +15,20 @@ file(GLOB all_SRCS
     "${PROJECT_SOURCE_DIR}/src/*.hpp"
 )
 
-# Find OpenCV
+# Find required packages
+find_package(PkgConfig REQUIRED)
 find_package(OpenCV REQUIRED)
+pkg_check_modules(GPIOD REQUIRED libgpiod)
+
+# Include directories for dependencies
+include_directories(${GPIOD_INCLUDE_DIRS})
+
+# Add executable
 add_executable(serveur src/serveur.cpp)
-target_link_libraries(serveur ${OpenCV_LIBS})
+
+# Link libraries
+target_link_libraries(serveur 
+    ${OpenCV_LIBS}
+    ${GPIOD_LIBRARIES}
+    pthread
+)

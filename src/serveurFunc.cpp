@@ -114,13 +114,15 @@ bool NetworkManager::ConfigurerSocketReuseAddr(int serverFd) const {
 
   if (setsockopt(serverFd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
     std::cerr << "Erreur: Échec de configuration SO_REUSEADDR" << std::endl;
+    perror("setsockopt SO_REUSEADDR");
     return false;
   }
-
   if (setsockopt(serverFd, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt)) < 0) {
-    std::cerr << "Avertissement: SO_REUSEPORT non supporté" << std::endl;
+    std::cerr << "Avertissement: SO_REUSEPORT non supporté (non critique)"
+              << std::endl;
   }
 
+  std::cout << "SO_REUSEADDR configuré avec succès" << std::endl;
   return true;
 }
 

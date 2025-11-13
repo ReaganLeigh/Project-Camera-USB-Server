@@ -388,6 +388,12 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
   std::cout << "Surveillance du bouton-poussoir arrêtée" << std::endl;
 }
 
+// Fibonacci sequence for delays
+const int PhotoresistorManager::_fibonacci[FIBONACCI_MAX_ITERATIONS] = {
+    1, 1, 2, 3, 5, 8, 13, 21, 34};
+
+PhotoresistorManager::PhotoresistorManager() : _iterationActuelle{0} {}
+
 std::optional<int> PhotoresistorManager::LireValeur() const {
   std::ifstream file(PHOTORESISTOR_PATH);
   if (!file.is_open()) {
@@ -409,6 +415,25 @@ bool PhotoresistorManager::LumiereEstSuffisante() const {
     return true; // En cas d'erreur, on assume que la lumière est OK
   }
   return valeurOpt.value() >= LIGHT_THRESHOLD;
+}
+
+int PhotoresistorManager::ObtenirDelaiActuel() const {
+  if (_iterationActuelle >= FIBONACCI_MAX_ITERATIONS) {
+    return _fibonacci[FIBONACCI_MAX_ITERATIONS - 1];
+  }
+  return _fibonacci[_iterationActuelle];
+}
+
+void PhotoresistorManager::IterationSuivante() {
+  if (_iterationActuelle < FIBONACCI_MAX_ITERATIONS) {
+    _iterationActuelle++;
+  }
+}
+
+void PhotoresistorManager::ReinitialiserIterations() { _iterationActuelle = 0; }
+
+bool PhotoresistorManager::MaxIterationsAtteint() const {
+  return _iterationActuelle >= FIBONACCI_MAX_ITERATIONS;
 }
 
 ProtocolHandler::ProtocolHandler(NetworkManager &network, CameraManager &camera,

@@ -259,6 +259,24 @@ public:
   /// @brief Vérifie si la lumière est suffisante.
   /// @return true si lumière suffisante, false sinon
   bool LumiereEstSuffisante() const;
+
+  /// @brief Obtient le délai actuel selon la suite de Fibonacci.
+  /// @return Le délai en secondes
+  int ObtenirDelaiActuel() const;
+
+  /// @brief Passe à l'itération suivante de Fibonacci.
+  void IterationSuivante();
+
+  /// @brief Réinitialise les itérations à 0.
+  void ReinitialiserIterations();
+
+  /// @brief Vérifie si le nombre maximum d'itérations est atteint.
+  /// @return true si maximum atteint, false sinon
+  bool MaxIterationsAtteint() const;
+
+private:
+  int _iterationActuelle;
+  static const int _fibonacci[FIBONACCI_MAX_ITERATIONS];
 };
 
 /// @class ProtocolHandler
@@ -306,11 +324,13 @@ private:
   CameraManager &_camera;
   ImageManager &_imageManager;
   GpioManager &_gpio;
+  PhotoresistorManager &_photoresistor;
 
   bool EnvoyerUneImage(cv::Mat &derniereImage, std::mutex &imageMutex);
   bool ChangerLaResolution();
   bool PreparerArret();
   bool RenseignerSurBouton();
+  bool VerifierLumiere();
 };
 
 struct ConfigurationServeur {

@@ -358,7 +358,7 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
 
     if (etatActuel != dernierEtat) {
       if (maintenant - dernierChangement > tempsDebounce) {
-        if (etatActuel == 0) {
+        if (etatActuel == 1) {
           std::lock_guard<std::mutex> lock(_boutonMutex);
           _boutonEnfonce = true;
           std::cout << "Bouton pressé détecté" << std::endl;

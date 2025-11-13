@@ -318,9 +318,7 @@ bool GpioManager::BoutonPresse() {
 }
 
 bool GpioManager::QuelquunAPresse() { return BoutonPresse(); }
-
 bool GpioManager::EstDisponible() const { return _gpioDisponible; }
-
 void GpioManager::ThreadSurveillance(ImageManager &imageManager,
                                      cv::Mat &derniereImage,
                                      std::mutex &imageMutex) {
@@ -454,10 +452,7 @@ bool ProtocolHandler::ChangerLaResolution() {
 
   std::cout << "Changement de résolution demandé: " << width << "x" << height
             << std::endl;
-
   _camera.ConfigurerResolution(width, height);
-  _imageManager.RecommencerAZero();
-
   return _network.ConfirmerReception();
 }
 
@@ -484,7 +479,5 @@ bool ProtocolHandler::TraiterContinue(cv::Mat &derniereImage,
 }
 
 bool ProtocolHandler::TraiterKill() { return PreparerArret(); }
-
 bool ProtocolHandler::TraiterResolution() { return ChangerLaResolution(); }
-
 bool ProtocolHandler::TraiterBouton() { return RenseignerSurBouton(); }

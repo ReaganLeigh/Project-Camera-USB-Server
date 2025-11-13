@@ -3,6 +3,7 @@
 #include <chrono>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
 #include <gpiod.h>
 #include <iostream>
 #include <netinet/in.h>
@@ -114,6 +115,14 @@ bool NetworkManager::ConfirmerReception() const {
 
 bool NetworkManager::SignalerBoutonPresse() const {
   return EnvoyerCaractere('b');
+}
+
+bool NetworkManager::SignalerLumiereInsuffisante() const {
+  return EnvoyerCaractere('d');
+}
+
+bool NetworkManager::SignalerProblemeEquipement() const {
+  return EnvoyerCaractere('p');
 }
 
 int NetworkManager::CreerSocket() const {
@@ -379,10 +388,34 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
   std::cout << "Surveillance du bouton-poussoir arrêtée" << std::endl;
 }
 
+std::optional<int> PhotoresistorManager::LireValeur() const {
+  std::ifstream file(PHOTORESISTOR_PATH);
+  if (!file.is_open()) {
+    std::cerr << "Erreur: Impossible d'ouvrir " << PHOTORESISTOR_PATH
+              << std::endl;
+    return std::nullopt;
+  }
+
+  int valeur{0};
+  file >> valeur;
+  file.close();
+
+  return valeur;
+}
+
+bool PhotoresistorManager::LumiereEstSuffisante() const {
+  auto valeurOpt = LireValeur();
+  if (!valeurOpt.has_value()) {
+    return true; // En cas d'erreur, on assume que la lumière est OK
+  }
+  return valeurOpt.value() >= LIGHT_THRESHOLD;
+}
+
 ProtocolHandler::ProtocolHandler(NetworkManager &network, CameraManager &camera,
-                                 ImageManager &imageManager, GpioManager &gpio)
+                                 ImageManager &imageManager, GpioManager &gpio,
+                                 PhotoresistorManager &photoresistor)
     : _network{network}, _camera{camera}, _imageManager{imageManager},
-      _gpio{gpio} {}
+      _gpio{gpio}, _photoresistor{photoresistor} {}
 
 bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
                                         cv::Mat &derniereImage,
@@ -405,6 +438,11 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
 
 bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
+  // Vérifier la lumière avant de capturer l'image
+  if (!VerifierLumiere()) {
+    return false; // Arrêt d'urgence
+  }
+
   auto photoOpt = _camera.PrendrePhoto();
   if (!photoOpt.has_value()) {
     std::cerr << "Échec de capture d'image" << std::endl;
@@ -462,6 +500,50 @@ bool ProtocolHandler::RenseignerSurBouton() {
   }
 
   return _network.ConfirmerReception();
+}
+
+bool ProtocolHandler::VerifierLumiere() {
+  if (!_photoresistor.LumiereEstSuffisante()) {
+    // Première détection de lumière insuffisante
+    if (!_network.SignalerLumiereInsuffisante()) {
+      std::cerr << "Échec d'envoi du signal de lumière insuffisante"
+                << std::endl;
+      return false;
+    }
+
+    _photoresistor.ReinitialiserIterations();
+
+    // Boucle de Fibonacci
+    while (!_photoresistor.LumiereEstSuffisante()) {
+      int delai = _photoresistor.ObtenirDelaiActuel();
+      std::cout << "Lumière insuffisante : délai " << delai << " s"
+                << std::endl;
+
+      std::this_thread::sleep_for(std::chrono::seconds(delai));
+
+      if (_photoresistor.LumiereEstSuffisante()) {
+        std::cout << "Lumière rétablie" << std::endl;
+        _photoresistor.ReinitialiserIterations();
+        return true;
+      }
+
+      _photoresistor.IterationSuivante();
+
+      if (_photoresistor.MaxIterationsAtteint()) {
+        std::cout << "Mise à l'arrêt d'urgence" << std::endl;
+        _network.SignalerProblemeEquipement();
+        return false;
+      }
+
+      // Envoyer 'd' à nouveau pour le prochain cycle
+      if (!_network.SignalerLumiereInsuffisante()) {
+        std::cerr << "Échec d'envoi du signal de lumière insuffisante"
+                  << std::endl;
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 bool ProtocolHandler::TraiterContinue(cv::Mat &derniereImage,

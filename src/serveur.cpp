@@ -5,28 +5,25 @@
 int main() {
   ImageManager imageManager{};
   if (!imageManager.CreerRepertoire()) {
-    std::cerr << "Erreur fatale: Impossible de créer le répertoire images"
-              << std::endl;
+    std::cerr << "Impossible de créer le répertoire images" << std::endl;
     return 1;
   }
   imageManager.ViderRepertoire();
 
   NetworkManager networkManager{};
   if (!networkManager.InitialiserServeur()) {
-    std::cerr << "Erreur fatale: Impossible d'initialiser le serveur"
-              << std::endl;
+    std::cerr << "Impossible d'initialiser le serveur" << std::endl;
     return 1;
   }
 
   if (!networkManager.AccepterClient()) {
-    std::cerr << "Erreur fatale: Impossible d'accepter la connexion client"
-              << std::endl;
+    std::cerr << "Impossible d'accepter la connexion client" << std::endl;
     return 1;
   }
 
   CameraManager cameraManager{};
   if (!cameraManager.Initialiser()) {
-    std::cerr << "Erreur fatale: Impossible d'ouvrir la caméra" << std::endl;
+    std::cerr << "Impossible d'ouvrir la caméra" << std::endl;
     return 1;
   }
 
@@ -52,8 +49,7 @@ int main() {
         messageOpt.value(), derniereImage, imageMutex);
   }
 
-  std::cout << "Arrêt du serveur..." << std::endl;
+  std::cout << "Arrêt demande." << std::endl;
   gpioManager.ArreterSurveillance();
-  std::cout << "Serveur arrêté proprement" << std::endl;
   return 0;
 }

@@ -50,7 +50,7 @@ bool NetworkManager::InitialiserServeur() {
 bool NetworkManager::AccepterClient() {
   _clientSocket = accept(_serverFd, nullptr, nullptr);
   if (_clientSocket < 0) {
-    std::cerr << "Erreur: Échec d'acceptation du client" << std::endl;
+    std::cerr << "Échec d'acceptation du client" << std::endl;
     return false;
   }
   std::cout << "Client connecté" << std::endl;
@@ -81,13 +81,12 @@ bool NetworkManager::RecevoirEntier(int &valeur) const {
 
 bool NetworkManager::EnvoyerImage(const cv::Mat &image) const {
   if (!EnvoyerMetadonnees(image)) {
-    std::cerr << "Erreur: Échec d'envoi des métadonnées de l'image"
-              << std::endl;
+    std::cerr << "Échec d'envoi des métadonnées de l'image" << std::endl;
     return false;
   }
 
   if (!EnvoyerDonneesImage(image)) {
-    std::cerr << "Erreur: Échec d'envoi des données de l'image" << std::endl;
+    std::cerr << "Échec d'envoi des données de l'image" << std::endl;
     return false;
   }
 
@@ -120,7 +119,7 @@ bool NetworkManager::SignalerBoutonPresse() const {
 int NetworkManager::CreerSocket() const {
   const int serverFd = socket(AF_INET, SOCK_STREAM, 0);
   if (serverFd == -1) {
-    std::cerr << "Erreur: Échec de création du socket" << std::endl;
+    std::cerr << " Échec de création du socket" << std::endl;
   }
   return serverFd;
 }
@@ -129,7 +128,7 @@ bool NetworkManager::ConfigurerSocketReuseAddr(int serverFd) const {
   int opt{1};
 
   if (setsockopt(serverFd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
-    std::cerr << "Erreur: Échec de configuration SO_REUSEADDR" << std::endl;
+    std::cerr << "Échec de configuration SO_REUSEADDR" << std::endl;
     perror("setsockopt SO_REUSEADDR");
     return false;
   }
@@ -145,8 +144,7 @@ bool NetworkManager::BinderSocket(int serverFd) const {
   address.sin_port = htons(SERVER_PORT);
 
   if (bind(serverFd, (sockaddr *)&address, sizeof(address)) < 0) {
-    std::cerr << "Erreur: Échec du bind sur le port " << SERVER_PORT
-              << std::endl;
+    std::cerr << "Échec du bind sur le port " << SERVER_PORT << std::endl;
     return false;
   }
   return true;
@@ -154,7 +152,7 @@ bool NetworkManager::BinderSocket(int serverFd) const {
 
 bool NetworkManager::EcouterConnexions(int serverFd) const {
   if (listen(serverFd, BACKLOG) < 0) {
-    std::cerr << "Erreur: Échec de mise en écoute du socket" << std::endl;
+    std::cerr << "Échec de mise en écoute du socket" << std::endl;
     return false;
   }
   std::cout << "Serveur en écoute sur le port " << SERVER_PORT << std::endl;
@@ -193,7 +191,7 @@ CameraManager::~CameraManager() { _camera.release(); }
 bool CameraManager::Initialiser() {
   _camera.open(CAMERA_ID);
   if (!_camera.isOpened()) {
-    std::cerr << "Erreur: Impossible d'ouvrir la caméra" << std::endl;
+    std::cerr << "Impossible d'ouvrir la caméra" << std::endl;
     return false;
   }
   std::cout << "Caméra ouverte avec succès" << std::endl;
@@ -211,7 +209,7 @@ void CameraManager::ConfigurerResolution(int width, int height) {
 bool CameraManager::CapturerImage(cv::Mat &frame) {
   _camera >> frame;
   if (frame.empty()) {
-    std::cerr << "Erreur: Échec de capture d'image" << std::endl;
+    std::cerr << "Échec de capture d'image" << std::endl;
     return false;
   }
   return true;
@@ -235,8 +233,7 @@ bool ImageManager::CreerRepertoire() const {
     std::cout << "Répertoire 'images' existe déjà" << std::endl;
     return true;
   } else {
-    std::cerr << "Erreur: Échec de création du répertoire 'images'"
-              << std::endl;
+    std::cerr << "Échec de création du répertoire 'images'" << std::endl;
     return false;
   }
 }
@@ -255,16 +252,14 @@ bool ImageManager::ViderRepertoire() const {
     }
     return true;
   } catch (const std::exception &e) {
-    std::cerr << "Erreur: Échec de vidage du répertoire: " << e.what()
-              << std::endl;
+    std::cerr << "Échec de vidage du répertoire: " << e.what() << std::endl;
     return false;
   }
 }
 
 void ImageManager::SauvegarderImage(const cv::Mat &image) {
   if (image.empty()) {
-    std::cerr << "Erreur: Impossible de sauvegarder une image vide"
-              << std::endl;
+    std::cerr << "Impossible de sauvegarder une image vide" << std::endl;
     return;
   }
 
@@ -274,8 +269,7 @@ void ImageManager::SauvegarderImage(const cv::Mat &image) {
     std::cout << "Image sauvegardée: " << filename << std::endl;
     _compteurImages++;
   } else {
-    std::cerr << "Erreur: Échec de sauvegarde de l'image: " << filename
-              << std::endl;
+    std::cerr << "Échec de sauvegarde de l'image: " << filename << std::endl;
   }
 }
 
@@ -368,9 +362,8 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
             if (!derniereImage.empty()) {
               imageManager.SauvegarderImage(derniereImage);
             } else {
-              std::cerr
-                  << "Avertissement: Aucune image disponible pour la sauvegarde"
-                  << std::endl;
+              std::cerr << "Aucune image disponible pour la sauvegarde"
+                        << std::endl;
             }
           }
         }
@@ -405,8 +398,7 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
   case IntentionClient::DemandeEtatBouton:
     return RenseignerSurBouton();
   case IntentionClient::Inconnue:
-    std::cerr << "Avertissement: Commande inconnue reçue: " << message.caractere
-              << std::endl;
+    std::cerr << "Commande inconnue reçue: " << message.caractere << std::endl;
     return true;
   }
   return true;
@@ -416,7 +408,7 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
   auto photoOpt = _camera.PrendrePhoto();
   if (!photoOpt.has_value()) {
-    std::cerr << "Erreur: Échec de capture d'image" << std::endl;
+    std::cerr << "Échec de capture d'image" << std::endl;
     return false;
   }
 
@@ -428,7 +420,7 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
   }
 
   if (!_network.ConfirmerReception()) {
-    std::cerr << "Erreur: Échec d'envoi du caractère 'o'" << std::endl;
+    std::cerr << "Échec d'envoi du caractère 'o'" << std::endl;
     return false;
   }
 
@@ -446,7 +438,7 @@ bool ProtocolHandler::ChangerLaResolution() {
   int height{0};
 
   if (!_network.RecevoirEntier(width) || !_network.RecevoirEntier(height)) {
-    std::cerr << "Erreur: Échec de réception des dimensions" << std::endl;
+    std::cerr << "Échec de réception des dimensions" << std::endl;
     return false;
   }
 
@@ -463,7 +455,7 @@ bool ProtocolHandler::RenseignerSurBouton() {
 
   if (_gpio.QuelquunAPresse()) {
     if (!_network.SignalerBoutonPresse()) {
-      std::cerr << "Erreur: Échec d'envoi de l'état du bouton" << std::endl;
+      std::cerr << "Échec d'envoi de l'état du bouton" << std::endl;
       return false;
     }
     std::cout << "Pression du bouton signalée au client" << std::endl;

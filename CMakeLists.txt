@@ -24,7 +24,10 @@ pkg_check_modules(GPIOD REQUIRED libgpiod)
 include_directories(${GPIOD_INCLUDE_DIRS})
 
 # Add executable
-add_executable(serveur src/serveur.cpp)
+add_executable(serveur 
+    src/serveur.cpp                
+    src/serveurFunc.cpp      
+)
 
 # Link libraries
 target_link_libraries(serveur 

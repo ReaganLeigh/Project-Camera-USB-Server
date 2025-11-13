@@ -1,0 +1,446 @@
+#include "serveur.h"
+#include <arpa/inet.h>
+#include <chrono>
+#include <cstring>
+#include <filesystem>
+#include <gpiod.h>
+#include <iostream>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <thread>
+#include <unistd.h>
+
+NetworkManager::NetworkManager() : _serverFd{-1}, _clientSocket{-1} {}
+
+NetworkManager::~NetworkManager() {
+  FermerClient();
+  if (_serverFd != -1) {
+    close(_serverFd);
+  }
+}
+
+bool NetworkManager::InitialiserServeur() {
+  _serverFd = CreerSocket();
+  if (_serverFd == -1) {
+    return false;
+  }
+
+  if (!ConfigurerSocketReuseAddr(_serverFd)) {
+    close(_serverFd);
+    _serverFd = -1;
+    return false;
+  }
+
+  if (!BinderSocket(_serverFd)) {
+    close(_serverFd);
+    _serverFd = -1;
+    return false;
+  }
+
+  if (!EcouterConnexions(_serverFd)) {
+    close(_serverFd);
+    _serverFd = -1;
+    return false;
+  }
+
+  return true;
+}
+
+bool NetworkManager::AccepterClient() {
+  _clientSocket = accept(_serverFd, nullptr, nullptr);
+  if (_clientSocket < 0) {
+    std::cerr << "Erreur: Échec d'acceptation du client" << std::endl;
+    return false;
+  }
+  std::cout << "Client connecté" << std::endl;
+  return true;
+}
+
+bool NetworkManager::EnvoyerCaractere(char caractere) const {
+  return send(_clientSocket, &caractere, 1, 0) == 1;
+}
+
+std::optional<char> NetworkManager::RecevoirCaractere() const {
+  char buffer[BUFFER_SIZE] = {0};
+  const int bytesReceived = recv(_clientSocket, buffer, 1, 0);
+  if (bytesReceived > 0) {
+    return buffer[0];
+  }
+  return std::nullopt;
+}
+
+bool NetworkManager::EnvoyerEntier(int valeur) const {
+  return send(_clientSocket, &valeur, sizeof(valeur), 0) == sizeof(valeur);
+}
+
+bool NetworkManager::RecevoirEntier(int &valeur) const {
+  return recv(_clientSocket, &valeur, sizeof(valeur), MSG_WAITALL) ==
+         sizeof(valeur);
+}
+
+bool NetworkManager::EnvoyerImage(const cv::Mat &image) const {
+  if (!EnvoyerMetadonnees(image)) {
+    std::cerr << "Erreur: Échec d'envoi des métadonnées de l'image"
+              << std::endl;
+    return false;
+  }
+
+  if (!EnvoyerDonneesImage(image)) {
+    std::cerr << "Erreur: Échec d'envoi des données de l'image" << std::endl;
+    return false;
+  }
+
+  return true;
+}
+
+void NetworkManager::FermerClient() {
+  if (_clientSocket != -1) {
+    close(_clientSocket);
+    _clientSocket = -1;
+  }
+}
+
+int NetworkManager::CreerSocket() const {
+  const int serverFd = socket(AF_INET, SOCK_STREAM, 0);
+  if (serverFd == -1) {
+    std::cerr << "Erreur: Échec de création du socket" << std::endl;
+  }
+  return serverFd;
+}
+
+bool NetworkManager::ConfigurerSocketReuseAddr(int serverFd) const {
+  int opt{1};
+
+  if (setsockopt(serverFd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
+    std::cerr << "Erreur: Échec de configuration SO_REUSEADDR" << std::endl;
+    return false;
+  }
+
+  if (setsockopt(serverFd, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt)) < 0) {
+    std::cerr << "Avertissement: SO_REUSEPORT non supporté" << std::endl;
+  }
+
+  return true;
+}
+
+bool NetworkManager::BinderSocket(int serverFd) const {
+  sockaddr_in address{};
+  address.sin_family = AF_INET;
+  address.sin_addr.s_addr = INADDR_ANY;
+  address.sin_port = htons(SERVER_PORT);
+
+  if (bind(serverFd, (sockaddr *)&address, sizeof(address)) < 0) {
+    std::cerr << "Erreur: Échec du bind sur le port " << SERVER_PORT
+              << std::endl;
+    return false;
+  }
+  return true;
+}
+
+bool NetworkManager::EcouterConnexions(int serverFd) const {
+  if (listen(serverFd, BACKLOG) < 0) {
+    std::cerr << "Erreur: Échec de mise en écoute du socket" << std::endl;
+    return false;
+  }
+  std::cout << "Serveur en écoute sur le port " << SERVER_PORT << std::endl;
+  return true;
+}
+
+bool NetworkManager::EnvoyerMetadonnees(const cv::Mat &image) const {
+  if (!EnvoyerEntier(image.rows))
+    return false;
+  if (!EnvoyerEntier(image.cols))
+    return false;
+  if (!EnvoyerEntier(image.type()))
+    return false;
+
+  const int imageSize = static_cast<int>(image.total() * image.elemSize());
+  return EnvoyerEntier(imageSize);
+}
+
+bool NetworkManager::EnvoyerDonneesImage(const cv::Mat &image) const {
+  const int imageSize = static_cast<int>(image.total() * image.elemSize());
+  const char *imageData = reinterpret_cast<const char *>(image.data);
+  int bytesSent{0};
+
+  while (bytesSent < imageSize) {
+    const int result =
+        send(_clientSocket, imageData + bytesSent, imageSize - bytesSent, 0);
+    if (result <= 0)
+      return false;
+    bytesSent += result;
+  }
+  return true;
+}
+
+CameraManager::CameraManager() {}
+CameraManager::~CameraManager() { _camera.release(); }
+bool CameraManager::Initialiser() {
+  _camera.open(CAMERA_ID);
+  if (!_camera.isOpened()) {
+    std::cerr << "Erreur: Impossible d'ouvrir la caméra" << std::endl;
+    return false;
+  }
+  std::cout << "Caméra ouverte avec succès" << std::endl;
+
+  ConfigurerResolution(IMAGE_WIDTH_DEFAULT, IMAGE_HEIGHT_DEFAULT);
+  return true;
+}
+
+void CameraManager::ConfigurerResolution(int width, int height) {
+  _camera.set(cv::CAP_PROP_FRAME_WIDTH, width);
+  _camera.set(cv::CAP_PROP_FRAME_HEIGHT, height);
+  std::cout << "Résolution configurée: " << width << "x" << height << std::endl;
+}
+
+bool CameraManager::CapturerImage(cv::Mat &frame) {
+  _camera >> frame;
+  if (frame.empty()) {
+    std::cerr << "Erreur: Échec de capture d'image" << std::endl;
+    return false;
+  }
+  return true;
+}
+
+ImageManager::ImageManager() : _compteurImages{0} {}
+
+bool ImageManager::CreerRepertoire() const {
+  if (mkdir(IMAGE_DIRECTORY, 0755) == 0) {
+    std::cout << "Répertoire 'images' créé" << std::endl;
+    return true;
+  } else if (errno == EEXIST) {
+    std::cout << "Répertoire 'images' existe déjà" << std::endl;
+    return true;
+  } else {
+    std::cerr << "Erreur: Échec de création du répertoire 'images'"
+              << std::endl;
+    return false;
+  }
+}
+
+bool ImageManager::ViderRepertoire() const {
+  try {
+    int count{0};
+    for (const auto &entry :
+         std::filesystem::directory_iterator(IMAGE_DIRECTORY)) {
+      std::filesystem::remove(entry.path());
+      count++;
+    }
+    if (count > 0) {
+      std::cout << "Répertoire 'images' vidé (" << count
+                << " fichiers supprimés)" << std::endl;
+    }
+    return true;
+  } catch (const std::exception &e) {
+    std::cerr << "Erreur: Échec de vidage du répertoire: " << e.what()
+              << std::endl;
+    return false;
+  }
+}
+
+void ImageManager::SauvegarderImage(const cv::Mat &image) {
+  if (image.empty()) {
+    std::cerr << "Erreur: Impossible de sauvegarder une image vide"
+              << std::endl;
+    return;
+  }
+
+  std::string filename = std::string(IMAGE_DIRECTORY) + "/image-" +
+                         std::to_string(_compteurImages) + ".png";
+  if (cv::imwrite(filename, image)) {
+    std::cout << "Image sauvegardée: " << filename << std::endl;
+    _compteurImages++;
+  } else {
+    std::cerr << "Erreur: Échec de sauvegarde de l'image: " << filename
+              << std::endl;
+  }
+}
+
+void ImageManager::ReinitialiserCompteur() { _compteurImages = 0; }
+
+GpioManager::GpioManager()
+    : _boutonEnfonce{false}, _threadActif{false}, _gpioDisponible{false} {}
+
+GpioManager::~GpioManager() { ArreterSurveillance(); }
+
+void GpioManager::DemarrerSurveillance(ImageManager &imageManager,
+                                       cv::Mat &derniereImage,
+                                       std::mutex &imageMutex) {
+  _threadActif = true;
+  _threadBouton = std::thread(&GpioManager::ThreadSurveillance, this,
+                              std::ref(imageManager), std::ref(derniereImage),
+                              std::ref(imageMutex));
+}
+
+void GpioManager::ArreterSurveillance() {
+  _threadActif = false;
+  if (_threadBouton.joinable()) {
+    _threadBouton.join();
+  }
+}
+
+bool GpioManager::BoutonPresse() {
+  std::lock_guard<std::mutex> lock(_boutonMutex);
+
+  if (_boutonEnfonce) {
+    _boutonEnfonce = false;
+    return true;
+  }
+  return false;
+}
+
+bool GpioManager::EstDisponible() const { return _gpioDisponible; }
+
+void GpioManager::ThreadSurveillance(ImageManager &imageManager,
+                                     cv::Mat &derniereImage,
+                                     std::mutex &imageMutex) {
+  gpiod_chip *chip = gpiod_chip_open_by_name(GPIO_CHIP);
+  if (!chip) {
+    std::cerr << "Erreur GPIO: Impossible d'ouvrir le chip " << GPIO_CHIP
+              << std::endl;
+    return;
+  }
+
+  gpiod_line *line = gpiod_chip_get_line(chip, BUTTON_LINE);
+  if (!line) {
+    std::cerr << "Erreur GPIO: Impossible d'obtenir la ligne " << BUTTON_LINE
+              << std::endl;
+    gpiod_chip_close(chip);
+    return;
+  }
+
+  if (gpiod_line_request_input(line, "bouton-poussoir") < 0) {
+    std::cerr << "Erreur GPIO: Impossible de configurer la ligne "
+              << BUTTON_LINE << " en entrée" << std::endl;
+    gpiod_chip_close(chip);
+    return;
+  }
+
+  _gpioDisponible = true;
+  std::cout << "Surveillance du bouton-poussoir démarrée (ligne " << BUTTON_LINE
+            << ")" << std::endl;
+
+  int dernierEtat = gpiod_line_get_value(line);
+  const auto tempsDebounce = std::chrono::milliseconds(15);
+  auto dernierChangement = std::chrono::steady_clock::now();
+
+  while (_threadActif) {
+    const int etatActuel = gpiod_line_get_value(line);
+    const auto maintenant = std::chrono::steady_clock::now();
+
+    if (etatActuel != dernierEtat) {
+      if (maintenant - dernierChangement > tempsDebounce) {
+        if (etatActuel == 0) {
+          std::lock_guard<std::mutex> lock(_boutonMutex);
+          _boutonEnfonce = true;
+          std::cout << "Bouton pressé détecté" << std::endl;
+
+          {
+            std::lock_guard<std::mutex> imgLock(imageMutex);
+            if (!derniereImage.empty()) {
+              imageManager.SauvegarderImage(derniereImage);
+            } else {
+              std::cerr
+                  << "Avertissement: Aucune image disponible pour la sauvegarde"
+                  << std::endl;
+            }
+          }
+        }
+        dernierEtat = etatActuel;
+        dernierChangement = maintenant;
+      }
+    }
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+  }
+
+  gpiod_line_release(line);
+  gpiod_chip_close(chip);
+  std::cout << "Surveillance du bouton-poussoir arrêtée" << std::endl;
+}
+
+ProtocolHandler::ProtocolHandler(NetworkManager &network, CameraManager &camera,
+                                 ImageManager &imageManager, GpioManager &gpio)
+    : _network{network}, _camera{camera}, _imageManager{imageManager},
+      _gpio{gpio} {}
+
+bool ProtocolHandler::TraiterContinue(cv::Mat &derniereImage,
+                                      std::mutex &imageMutex) {
+  cv::Mat frame{};
+  if (!_camera.CapturerImage(frame)) {
+    std::cerr << "Erreur: Échec de capture d'image" << std::endl;
+    return false;
+  }
+
+  {
+    std::lock_guard<std::mutex> lock(imageMutex);
+    derniereImage = frame.clone();
+  }
+
+  if (!_network.EnvoyerCaractere('o')) {
+    std::cerr << "Erreur: Échec d'envoi du caractère 'o'" << std::endl;
+    return false;
+  }
+
+  if (!_network.EnvoyerImage(frame)) {
+    return false;
+  }
+
+  return true;
+}
+
+bool ProtocolHandler::TraiterKill() {
+  _network.EnvoyerCaractere('k');
+  std::cout << "Arrêt demandé par le client" << std::endl;
+  return false;
+}
+
+bool ProtocolHandler::TraiterResolution() {
+  int width{0};
+  int height{0};
+
+  if (!_network.RecevoirEntier(width)) {
+    std::cerr << "Erreur: Échec de réception de la largeur" << std::endl;
+    return false;
+  }
+
+  if (!_network.RecevoirEntier(height)) {
+    std::cerr << "Erreur: Échec de réception de la hauteur" << std::endl;
+    return false;
+  }
+
+  std::cout << "Changement de résolution demandé: " << width << "x" << height
+            << std::endl;
+  _camera.ConfigurerResolution(width, height);
+  _imageManager.ViderRepertoire();
+  _imageManager.ReinitialiserCompteur();
+
+  if (!_network.EnvoyerCaractere('o')) {
+    std::cerr << "Erreur: Échec d'envoi de la confirmation" << std::endl;
+    return false;
+  }
+
+  return true;
+}
+
+bool ProtocolHandler::TraiterBouton() {
+  if (!_gpio.EstDisponible()) {
+    return _network.EnvoyerCaractere('o');
+  }
+
+  if (_gpio.BoutonPresse()) {
+    if (!_network.EnvoyerCaractere('b')) {
+      std::cerr << "Erreur: Échec d'envoi de l'état du bouton" << std::endl;
+      return false;
+    }
+    std::cout << "Pression du bouton signalée au client" << std::endl;
+  } else {
+    if (!_network.EnvoyerCaractere('o')) {
+      std::cerr << "Erreur: Échec d'envoi de la réponse" << std::endl;
+      return false;
+    }
+  }
+
+  return true;
+}

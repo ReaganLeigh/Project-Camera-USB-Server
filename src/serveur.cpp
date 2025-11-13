@@ -27,6 +27,8 @@ int main() {
     return 1;
   }
 
+  PhotoresistorManager photoresistorManager{};
+
   GpioManager gpioManager{};
   cv::Mat derniereImage{};
   std::mutex imageMutex{};
@@ -34,7 +36,7 @@ int main() {
   std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
   ProtocolHandler protocolHandler{networkManager, cameraManager, imageManager,
-                                  gpioManager};
+                                  gpioManager, photoresistorManager};
 
   bool leServeurTourne{true};
   while (leServeurTourne) {

@@ -13,6 +13,10 @@ constexpr int CAMERA_ID{0};
 constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr const char *GPIO_CHIP{"gpiochip1"};
 constexpr unsigned int BUTTON_LINE{92};
+constexpr const char *PHOTORESISTOR_PATH{
+    "/sys/bus/iio/devices/iio:device0/in_voltage0_raw"};
+constexpr int LIGHT_THRESHOLD{500};
+constexpr int FIBONACCI_MAX_ITERATIONS{9};
 
 enum class IntentionClient {
   VeutUneImage,
@@ -93,6 +97,8 @@ public:
   std::optional<MessageClient> EcouterLeClient() const;
   bool ConfirmerReception() const;
   bool SignalerBoutonPresse() const;
+  bool SignalerLumiereInsuffisante() const;
+  bool SignalerProblemeEquipement() const;
 
 private:
   int _serverFd;
@@ -238,6 +244,23 @@ private:
                           std::mutex &imageMutex);
 };
 
+/// @class PhotoresistorManager
+/// @brief Gère la lecture de la résistance photosensible via l'interface IIO.
+/// Implémente la logique de la suite de Fibonacci pour les délais.
+class PhotoresistorManager {
+public:
+  /// @brief Constructeur par défaut.
+  PhotoresistorManager();
+
+  /// @brief Lit la valeur actuelle de la photorésistance.
+  /// @return La valeur lue, ou std::nullopt si erreur
+  std::optional<int> LireValeur() const;
+
+  /// @brief Vérifie si la lumière est suffisante.
+  /// @return true si lumière suffisante, false sinon
+  bool LumiereEstSuffisante() const;
+};
+
 /// @class ProtocolHandler
 /// @brief Gère la logique du protocole de communication client-serveur.Traite
 /// les différents messages reçus ('c', 'k', 'r', 'b') et coordonne les actions
@@ -249,8 +272,10 @@ public:
   /// @param camera Référence vers le gestionnaire caméra
   /// @param imageManager Référence vers le gestionnaire d'images
   /// @param gpio Référence vers le gestionnaire GPIO
+  /// @param photoresistor Référence vers le gestionnaire photorésistance
   ProtocolHandler(NetworkManager &network, CameraManager &camera,
-                  ImageManager &imageManager, GpioManager &gpio);
+                  ImageManager &imageManager, GpioManager &gpio,
+                  PhotoresistorManager &photoresistor);
 
   /// @brief Traite le message 'c' (continue).Capture une image, la stocke,
   /// envoie 'o' et transmet l'image.

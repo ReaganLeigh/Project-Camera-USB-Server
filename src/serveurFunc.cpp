@@ -133,7 +133,6 @@ bool NetworkManager::ConfigurerSocketReuseAddr(int serverFd) const {
     return false;
   }
 
-  std::cout << "SO_REUSEADDR configuré avec succès" << std::endl;
   return true;
 }
 

@@ -11,7 +11,7 @@
             "program": "${workspaceFolder}/build/serveur",
             "preLaunchTask": "Deploy to Odroid and start gdbserver",
             "args": [],
-            "stopAtEntry": true,
+            "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "targetArchitecture": "arm64",
             "miDebuggerPath": "/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gdb",

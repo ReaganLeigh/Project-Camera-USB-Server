@@ -101,6 +101,22 @@ void NetworkManager::FermerClient() {
   }
 }
 
+std::optional<MessageClient> NetworkManager::EcouterLeClient() const {
+  auto caractereOpt = RecevoirCaractere();
+  if (!caractereOpt.has_value()) {
+    return std::nullopt;
+  }
+  return MessageClient::Interpreter(caractereOpt.value());
+}
+
+bool NetworkManager::ConfirmerReception() const {
+  return EnvoyerCaractere('o');
+}
+
+bool NetworkManager::SignalerBoutonPresse() const {
+  return EnvoyerCaractere('b');
+}
+
 int NetworkManager::CreerSocket() const {
   const int serverFd = socket(AF_INET, SOCK_STREAM, 0);
   if (serverFd == -1) {
@@ -201,6 +217,14 @@ bool CameraManager::CapturerImage(cv::Mat &frame) {
   return true;
 }
 
+std::optional<cv::Mat> CameraManager::PrendrePhoto() {
+  cv::Mat photo;
+  if (CapturerImage(photo)) {
+    return photo;
+  }
+  return std::nullopt;
+}
+
 ImageManager::ImageManager() : _compteurImages{0} {}
 
 bool ImageManager::CreerRepertoire() const {
@@ -257,6 +281,11 @@ void ImageManager::SauvegarderImage(const cv::Mat &image) {
 
 void ImageManager::ReinitialiserCompteur() { _compteurImages = 0; }
 
+void ImageManager::RecommencerAZero() {
+  ViderRepertoire();
+  ReinitialiserCompteur();
+}
+
 GpioManager::GpioManager()
     : _boutonEnfonce{false}, _threadActif{false}, _gpioDisponible{false} {}
 
@@ -287,6 +316,8 @@ bool GpioManager::BoutonPresse() {
   }
   return false;
 }
+
+bool GpioManager::QuelquunAPresse() { return BoutonPresse(); }
 
 bool GpioManager::EstDisponible() const { return _gpioDisponible; }
 
@@ -363,82 +394,97 @@ ProtocolHandler::ProtocolHandler(NetworkManager &network, CameraManager &camera,
     : _network{network}, _camera{camera}, _imageManager{imageManager},
       _gpio{gpio} {}
 
-bool ProtocolHandler::TraiterContinue(cv::Mat &derniereImage,
+bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
+                                        cv::Mat &derniereImage,
+                                        std::mutex &imageMutex) {
+  switch (message.intention) {
+  case IntentionClient::VeutUneImage:
+    return EnvoyerUneImage(derniereImage, imageMutex);
+  case IntentionClient::VeutArreter:
+    return PreparerArret();
+  case IntentionClient::VeutChangerResolution:
+    return ChangerLaResolution();
+  case IntentionClient::DemandeEtatBouton:
+    return RenseignerSurBouton();
+  case IntentionClient::Inconnue:
+    std::cerr << "Avertissement: Commande inconnue reçue: " << message.caractere
+              << std::endl;
+    return true;
+  }
+  return true;
+}
+
+bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
-  cv::Mat frame{};
-  if (!_camera.CapturerImage(frame)) {
+  auto photoOpt = _camera.PrendrePhoto();
+  if (!photoOpt.has_value()) {
     std::cerr << "Erreur: Échec de capture d'image" << std::endl;
     return false;
   }
 
+  cv::Mat photo = photoOpt.value();
+
   {
     std::lock_guard<std::mutex> lock(imageMutex);
-    derniereImage = frame.clone();
+    derniereImage = photo.clone();
   }
 
-  if (!_network.EnvoyerCaractere('o')) {
+  if (!_network.ConfirmerReception()) {
     std::cerr << "Erreur: Échec d'envoi du caractère 'o'" << std::endl;
     return false;
   }
 
-  if (!_network.EnvoyerImage(frame)) {
-    return false;
-  }
-
-  return true;
+  return _network.EnvoyerImage(photo);
 }
 
-bool ProtocolHandler::TraiterKill() {
+bool ProtocolHandler::PreparerArret() {
   _network.EnvoyerCaractere('k');
   std::cout << "Arrêt demandé par le client" << std::endl;
   return false;
 }
 
-bool ProtocolHandler::TraiterResolution() {
+bool ProtocolHandler::ChangerLaResolution() {
   int width{0};
   int height{0};
 
-  if (!_network.RecevoirEntier(width)) {
-    std::cerr << "Erreur: Échec de réception de la largeur" << std::endl;
-    return false;
-  }
-
-  if (!_network.RecevoirEntier(height)) {
-    std::cerr << "Erreur: Échec de réception de la hauteur" << std::endl;
+  if (!_network.RecevoirEntier(width) || !_network.RecevoirEntier(height)) {
+    std::cerr << "Erreur: Échec de réception des dimensions" << std::endl;
     return false;
   }
 
   std::cout << "Changement de résolution demandé: " << width << "x" << height
             << std::endl;
+
   _camera.ConfigurerResolution(width, height);
-  _imageManager.ViderRepertoire();
-  _imageManager.ReinitialiserCompteur();
+  _imageManager.RecommencerAZero();
 
-  if (!_network.EnvoyerCaractere('o')) {
-    std::cerr << "Erreur: Échec d'envoi de la confirmation" << std::endl;
-    return false;
-  }
-
-  return true;
+  return _network.ConfirmerReception();
 }
 
-bool ProtocolHandler::TraiterBouton() {
+bool ProtocolHandler::RenseignerSurBouton() {
   if (!_gpio.EstDisponible()) {
-    return _network.EnvoyerCaractere('o');
+    return _network.ConfirmerReception();
   }
 
-  if (_gpio.BoutonPresse()) {
-    if (!_network.EnvoyerCaractere('b')) {
+  if (_gpio.QuelquunAPresse()) {
+    if (!_network.SignalerBoutonPresse()) {
       std::cerr << "Erreur: Échec d'envoi de l'état du bouton" << std::endl;
       return false;
     }
     std::cout << "Pression du bouton signalée au client" << std::endl;
-  } else {
-    if (!_network.EnvoyerCaractere('o')) {
-      std::cerr << "Erreur: Échec d'envoi de la réponse" << std::endl;
-      return false;
-    }
+    return true;
   }
 
-  return true;
+  return _network.ConfirmerReception();
 }
+
+bool ProtocolHandler::TraiterContinue(cv::Mat &derniereImage,
+                                      std::mutex &imageMutex) {
+  return EnvoyerUneImage(derniereImage, imageMutex);
+}
+
+bool ProtocolHandler::TraiterKill() { return PreparerArret(); }
+
+bool ProtocolHandler::TraiterResolution() { return ChangerLaResolution(); }
+
+bool ProtocolHandler::TraiterBouton() { return RenseignerSurBouton(); }

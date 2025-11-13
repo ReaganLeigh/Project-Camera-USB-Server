@@ -3,7 +3,6 @@
 #include <thread>
 
 int main() {
-
   ImageManager imageManager{};
   if (!imageManager.CreerRepertoire()) {
     std::cerr << "Erreur fatale: Impossible de créer le répertoire images"
@@ -36,32 +35,23 @@ int main() {
   std::mutex imageMutex{};
   gpioManager.DemarrerSurveillance(imageManager, derniereImage, imageMutex);
   std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
   ProtocolHandler protocolHandler{networkManager, cameraManager, imageManager,
                                   gpioManager};
 
-  bool continuer{true};
-  while (continuer) {
-    const auto messageRecuOpt = networkManager.RecevoirCaractere();
+  bool leServeurTourne{true};
+  while (leServeurTourne) {
+    auto messageOpt = networkManager.EcouterLeClient();
 
-    if (!messageRecuOpt.has_value()) {
+    if (!messageOpt.has_value()) {
       std::cout << "Client déconnecté" << std::endl;
       break;
     }
 
-    const char messageRecu = messageRecuOpt.value();
-    if (messageRecu == 'c') {
-      continuer = protocolHandler.TraiterContinue(derniereImage, imageMutex);
-    } else if (messageRecu == 'k') {
-      continuer = protocolHandler.TraiterKill();
-    } else if (messageRecu == 'r') {
-      continuer = protocolHandler.TraiterResolution();
-    } else if (messageRecu == 'b') {
-      continuer = protocolHandler.TraiterBouton();
-    } else {
-      std::cerr << "Avertissement: Commande inconnue reçue: " << messageRecu
-                << std::endl;
-    }
+    leServeurTourne = protocolHandler.RepondreAuMessage(
+        messageOpt.value(), derniereImage, imageMutex);
   }
+
   std::cout << "Arrêt du serveur..." << std::endl;
   gpioManager.ArreterSurveillance();
   std::cout << "Serveur arrêté proprement" << std::endl;

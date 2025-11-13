@@ -14,6 +14,35 @@ constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr const char *GPIO_CHIP{"gpiochip1"};
 constexpr unsigned int BUTTON_LINE{92};
 
+enum class IntentionClient {
+  VeutUneImage,
+  VeutChangerResolution,
+  VeutArreter,
+  DemandeEtatBouton,
+  Inconnue
+};
+
+struct MessageClient {
+  IntentionClient intention;
+  char caractere;
+  bool estValide;
+
+  static MessageClient Interpreter(char c) {
+    switch (c) {
+    case 'c':
+      return {IntentionClient::VeutUneImage, c, true};
+    case 'k':
+      return {IntentionClient::VeutArreter, c, true};
+    case 'r':
+      return {IntentionClient::VeutChangerResolution, c, true};
+    case 'b':
+      return {IntentionClient::DemandeEtatBouton, c, true};
+    default:
+      return {IntentionClient::Inconnue, c, false};
+    }
+  }
+};
+
 /// @class NetworkManager
 /// @brief Gère toutes les opérations réseau TCP/IP du serveur.
 class NetworkManager {
@@ -60,6 +89,10 @@ public:
 
   /// @brief Ferme la connexion client.
   void FermerClient();
+
+  std::optional<MessageClient> EcouterLeClient() const;
+  bool ConfirmerReception() const;
+  bool SignalerBoutonPresse() const;
 
 private:
   int _serverFd;
@@ -118,6 +151,8 @@ public:
   /// @return true si succès, false sinon
   bool CapturerImage(cv::Mat &frame);
 
+  std::optional<cv::Mat> PrendrePhoto();
+
 private:
   cv::VideoCapture _camera;
 };
@@ -147,6 +182,8 @@ public:
   /// @brief Réinitialise le compteur d'images à 0.
   void ReinitialiserCompteur();
 
+  void RecommencerAZero();
+
 private:
   int _compteurImages;
 };
@@ -155,7 +192,6 @@ private:
 /// @brief Gère la surveillance du bouton-poussoir via GPIO avec debouncing.
 /// Lance un thread secondaire qui surveille continuellement l'état du GPIO et
 /// détecte les pressions. Thread-safe via mutex.
-
 class GpioManager {
 public:
   GpioManager();
@@ -183,6 +219,8 @@ public:
   /// @brief Vérifie si le GPIO est disponible.
   /// @return true si disponible, false sinon
   bool EstDisponible() const;
+
+  bool QuelquunAPresse();
 
 private:
   bool _boutonEnfonce;
@@ -235,9 +273,26 @@ public:
   /// @return true si succès, false sinon
   bool TraiterBouton();
 
+  bool RepondreAuMessage(const MessageClient &message, cv::Mat &derniereImage,
+                         std::mutex &imageMutex);
+
 private:
   NetworkManager &_network;
   CameraManager &_camera;
   ImageManager &_imageManager;
   GpioManager &_gpio;
+
+  bool EnvoyerUneImage(cv::Mat &derniereImage, std::mutex &imageMutex);
+  bool ChangerLaResolution();
+  bool PreparerArret();
+  bool RenseignerSurBouton();
+};
+
+struct ConfigurationServeur {
+  NetworkManager &reseau;
+  CameraManager &camera;
+  ImageManager &images;
+  GpioManager &gpio;
+  cv::Mat &dernierePhoto;
+  std::mutex &verrou;
 };

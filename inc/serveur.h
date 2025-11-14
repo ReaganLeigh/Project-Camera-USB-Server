@@ -325,12 +325,11 @@ private:
   ImageManager &_imageManager;
   GpioManager &_gpio;
   PhotoresistorManager &_photoresistor;
-
+  int _cyclesRestants;
   bool EnvoyerUneImage(cv::Mat &derniereImage, std::mutex &imageMutex);
   bool ChangerLaResolution();
   bool PreparerArret();
   bool RenseignerSurBouton();
-  bool VerifierLumiere();
 };
 
 struct ConfigurationServeur {

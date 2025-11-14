@@ -443,7 +443,7 @@ ProtocolHandler::ProtocolHandler(NetworkManager &network, CameraManager &camera,
                                  ImageManager &imageManager, GpioManager &gpio,
                                  PhotoresistorManager &photoresistor)
     : _network{network}, _camera{camera}, _imageManager{imageManager},
-      _gpio{gpio}, _photoresistor{photoresistor} {}
+      _gpio{gpio}, _photoresistor{photoresistor}, _cyclesRestants{0} {}
 
 bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
                                         cv::Mat &derniereImage,
@@ -467,31 +467,38 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
 bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
   if (!_photoresistor.LumiereEstSuffisante()) {
+    if (_cyclesRestants > 0) {
+      _cyclesRestants--;
+    }
+
+    if (_cyclesRestants == 0) {
+      int delai = _photoresistor.ObtenirDelaiActuel();
+      std::cout << "Lumière insuffisante : délai " << delai << " s"
+                << std::endl;
+      _cyclesRestants = delai * 33;
+
+      _photoresistor.IterationSuivante();
+
+      if (_photoresistor.MaxIterationsAtteint()) {
+        std::cout << "Mise à l'arrêt d'urgence" << std::endl;
+        _network.SignalerProblemeEquipement();
+        std::cout << "Fin urgence" << std::endl;
+        _photoresistor.ReinitialiserIterations();
+        _cyclesRestants = 0;
+        return false;
+      }
+    }
 
     if (!_network.SignalerLumiereInsuffisante()) {
       std::cerr << "Échec d'envoi du signal de lumière insuffisante"
                 << std::endl;
       return false;
     }
-
-    int delai = _photoresistor.ObtenirDelaiActuel();
-    std::cout << "Attente de " << delai << " seconde(s)" << std::endl;
-    std::this_thread::sleep_for(std::chrono::seconds(delai));
-
-    _photoresistor.IterationSuivante();
-
-    if (_photoresistor.MaxIterationsAtteint()) {
-      std::cout << "Mise à l'arrêt d'urgence" << std::endl;
-      _network.SignalerProblemeEquipement();
-      _photoresistor.ReinitialiserIterations();
-      std::cout << "Fin urgence" << std::endl;
-      return false;
-    }
-
     return true;
   }
 
   _photoresistor.ReinitialiserIterations();
+  _cyclesRestants = 0;
 
   auto photoOpt = _camera.PrendrePhoto();
   if (!photoOpt.has_value()) {

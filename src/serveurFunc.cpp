@@ -467,7 +467,6 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
 bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
   if (!_photoresistor.LumiereEstSuffisante()) {
-    std::cout << "Lumière insuffisante détectée" << std::endl;
 
     if (!_network.SignalerLumiereInsuffisante()) {
       std::cerr << "Échec d'envoi du signal de lumière insuffisante"
@@ -482,10 +481,10 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
     _photoresistor.IterationSuivante();
 
     if (_photoresistor.MaxIterationsAtteint()) {
-      std::cout << "Maximum d'itérations atteint - Arrêt d'urgence"
-                << std::endl;
+      std::cout << "Mise à l'arrêt d'urgence" << std::endl;
       _network.SignalerProblemeEquipement();
       _photoresistor.ReinitialiserIterations();
+      std::cout << "Fin urgence" << std::endl;
       return false;
     }
 
@@ -517,7 +516,7 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
 
 bool ProtocolHandler::PreparerArret() {
   _network.EnvoyerCaractere('k');
-  std::cout << "Arrêt demandé par le client" << std::endl;
+  std::cout << "Arrêt demandé" << std::endl;
   return false;
 }
 

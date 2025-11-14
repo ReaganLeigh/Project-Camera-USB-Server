@@ -417,7 +417,6 @@ bool PhotoresistorManager::LumiereEstSuffisante() const {
   if (!valeurOpt.has_value()) {
     return true;
   }
-
   return valeurOpt.value() <= LIGHT_THRESHOLD;
 }
 
@@ -467,9 +466,33 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
 
 bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
-  if (!VerifierLumiere()) {
-    return false;
+  if (!_photoresistor.LumiereEstSuffisante()) {
+    std::cout << "Lumière insuffisante détectée" << std::endl;
+
+    if (!_network.SignalerLumiereInsuffisante()) {
+      std::cerr << "Échec d'envoi du signal de lumière insuffisante"
+                << std::endl;
+      return false;
+    }
+
+    int delai = _photoresistor.ObtenirDelaiActuel();
+    std::cout << "Attente de " << delai << " seconde(s)" << std::endl;
+    std::this_thread::sleep_for(std::chrono::seconds(delai));
+
+    _photoresistor.IterationSuivante();
+
+    if (_photoresistor.MaxIterationsAtteint()) {
+      std::cout << "Maximum d'itérations atteint - Arrêt d'urgence"
+                << std::endl;
+      _network.SignalerProblemeEquipement();
+      _photoresistor.ReinitialiserIterations();
+      return false;
+    }
+
+    return true;
   }
+
+  _photoresistor.ReinitialiserIterations();
 
   auto photoOpt = _camera.PrendrePhoto();
   if (!photoOpt.has_value()) {
@@ -529,52 +552,11 @@ bool ProtocolHandler::RenseignerSurBouton() {
 
   return _network.ConfirmerReception();
 }
-
+/*
 bool ProtocolHandler::VerifierLumiere() {
-  if (!_photoresistor.LumiereEstSuffisante()) {
-    std::cout << "Lumière insuffisante détectée" << std::endl;
-
-    if (!_network.SignalerLumiereInsuffisante()) {
-      std::cerr << "Échec d'envoi du signal de lumière insuffisante"
-                << std::endl;
-      return false;
-    }
-
-    _photoresistor.ReinitialiserIterations();
-
-    while (!_photoresistor.LumiereEstSuffisante()) {
-      int delai = _photoresistor.ObtenirDelaiActuel();
-      std::cout << "Attente de " << delai
-                << " seconde(s) avant nouvelle vérification" << std::endl;
-
-      std::this_thread::sleep_for(std::chrono::seconds(delai));
-
-      if (_photoresistor.LumiereEstSuffisante()) {
-        std::cout << "Lumière rétablie - reprise normale" << std::endl;
-        _photoresistor.ReinitialiserIterations();
-        return true;
-      }
-
-      _photoresistor.IterationSuivante();
-
-      if (_photoresistor.MaxIterationsAtteint()) {
-        std::cout << "Maximum d'itérations atteint - Arrêt d'urgence"
-                  << std::endl;
-        _network.SignalerProblemeEquipement();
-        return false;
-      }
-
-      if (!_network.SignalerLumiereInsuffisante()) {
-        std::cerr << "Échec d'envoi du signal de lumière insuffisante"
-                  << std::endl;
-        return false;
-      }
-    }
-  }
-
-  return true;
+  return _photoresistor.LumiereEstSuffisante();
 }
-
+*/
 bool ProtocolHandler::TraiterContinue(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
   return EnvoyerUneImage(derniereImage, imageMutex);

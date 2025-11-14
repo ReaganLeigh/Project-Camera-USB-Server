@@ -5,6 +5,7 @@
         "random": "cpp",
         "iostream": "cpp",
         "ostream": "cpp",
-        "chrono": "cpp"
+        "chrono": "cpp",
+        "optional": "cpp"
     }
 }

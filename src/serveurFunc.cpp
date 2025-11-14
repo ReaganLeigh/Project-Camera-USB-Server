@@ -552,11 +552,7 @@ bool ProtocolHandler::RenseignerSurBouton() {
 
   return _network.ConfirmerReception();
 }
-/*
-bool ProtocolHandler::VerifierLumiere() {
-  return _photoresistor.LumiereEstSuffisante();
-}
-*/
+
 bool ProtocolHandler::TraiterContinue(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
   return EnvoyerUneImage(derniereImage, imageMutex);

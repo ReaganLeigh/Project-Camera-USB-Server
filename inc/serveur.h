@@ -15,7 +15,7 @@ constexpr const char *GPIO_CHIP{"gpiochip1"};
 constexpr unsigned int BUTTON_LINE{92};
 constexpr const char *PHOTORESISTOR_PATH{
     "/sys/bus/iio/devices/iio:device0/in_voltage0_raw"};
-constexpr int LIGHT_THRESHOLD{500};
+constexpr int LIGHT_THRESHOLD{950};
 constexpr int FIBONACCI_MAX_ITERATIONS{9};
 
 enum class IntentionClient {

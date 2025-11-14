@@ -296,6 +296,10 @@ GpioManager::~GpioManager() { ArreterSurveillance(); }
 void GpioManager::DemarrerSurveillance(ImageManager &imageManager,
                                        cv::Mat &derniereImage,
                                        std::mutex &imageMutex) {
+  if (_threadActif) {
+    return;
+  }
+
   _threadActif = true;
   _threadBouton = std::thread(&GpioManager::ThreadSurveillance, this,
                               std::ref(imageManager), std::ref(derniereImage),
@@ -388,7 +392,6 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
   std::cout << "Surveillance du bouton-poussoir arrêtée" << std::endl;
 }
 
-// Fibonacci sequence for delays
 const int PhotoresistorManager::_fibonacci[FIBONACCI_MAX_ITERATIONS] = {
     1, 1, 2, 3, 5, 8, 13, 21, 34};
 
@@ -412,9 +415,10 @@ std::optional<int> PhotoresistorManager::LireValeur() const {
 bool PhotoresistorManager::LumiereEstSuffisante() const {
   auto valeurOpt = LireValeur();
   if (!valeurOpt.has_value()) {
-    return true; // En cas d'erreur, on assume que la lumière est OK
+    return true;
   }
-  return valeurOpt.value() >= LIGHT_THRESHOLD;
+
+  return valeurOpt.value() <= LIGHT_THRESHOLD;
 }
 
 int PhotoresistorManager::ObtenirDelaiActuel() const {
@@ -463,9 +467,8 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
 
 bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
-  // Vérifier la lumière avant de capturer l'image
   if (!VerifierLumiere()) {
-    return false; // Arrêt d'urgence
+    return false;
   }
 
   auto photoOpt = _camera.PrendrePhoto();
@@ -529,7 +532,8 @@ bool ProtocolHandler::RenseignerSurBouton() {
 
 bool ProtocolHandler::VerifierLumiere() {
   if (!_photoresistor.LumiereEstSuffisante()) {
-    // Première détection de lumière insuffisante
+    std::cout << "Lumière insuffisante détectée" << std::endl;
+
     if (!_network.SignalerLumiereInsuffisante()) {
       std::cerr << "Échec d'envoi du signal de lumière insuffisante"
                 << std::endl;
@@ -538,16 +542,15 @@ bool ProtocolHandler::VerifierLumiere() {
 
     _photoresistor.ReinitialiserIterations();
 
-    // Boucle de Fibonacci
     while (!_photoresistor.LumiereEstSuffisante()) {
       int delai = _photoresistor.ObtenirDelaiActuel();
-      std::cout << "Lumière insuffisante : délai " << delai << " s"
-                << std::endl;
+      std::cout << "Attente de " << delai
+                << " seconde(s) avant nouvelle vérification" << std::endl;
 
       std::this_thread::sleep_for(std::chrono::seconds(delai));
 
       if (_photoresistor.LumiereEstSuffisante()) {
-        std::cout << "Lumière rétablie" << std::endl;
+        std::cout << "Lumière rétablie - reprise normale" << std::endl;
         _photoresistor.ReinitialiserIterations();
         return true;
       }
@@ -555,12 +558,12 @@ bool ProtocolHandler::VerifierLumiere() {
       _photoresistor.IterationSuivante();
 
       if (_photoresistor.MaxIterationsAtteint()) {
-        std::cout << "Mise à l'arrêt d'urgence" << std::endl;
+        std::cout << "Maximum d'itérations atteint - Arrêt d'urgence"
+                  << std::endl;
         _network.SignalerProblemeEquipement();
         return false;
       }
 
-      // Envoyer 'd' à nouveau pour le prochain cycle
       if (!_network.SignalerLumiereInsuffisante()) {
         std::cerr << "Échec d'envoi du signal de lumière insuffisante"
                   << std::endl;
@@ -568,6 +571,7 @@ bool ProtocolHandler::VerifierLumiere() {
       }
     }
   }
+
   return true;
 }
 

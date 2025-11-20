@@ -227,4 +227,33 @@ int ProtocolHandler::ProcessusEnfantAuthentification() {
   }
 
   std::cout << "Résultat reçu = '" << resultat << "'" << std::endl;
+
+  BuzzerManager buzzer;
+  if (!buzzer.Initialiser()) {
+    std::cerr << "Impossible d'initialiser le buzzer" << std::endl;
+    return 1;
+  }
+
+  switch (resultat) {
+  case 'v':
+    std::cout << "Authentification VALIDE - 3 bips courts" << std::endl;
+    buzzer.JouerSequenceValidation();
+    break;
+
+  case 'b':
+    std::cout << "Authentification INVALIDE - 1 bip long" << std::endl;
+    buzzer.JouerSequenceBlocage();
+    break;
+
+  case 'n':
+    std::cout << "Aucun code QR détecté - pas de son" << std::endl;
+    break;
+
+  default:
+    std::cerr << "Résultat inconnu: '" << resultat << "'" << std::endl;
+    return 1;
+  }
+
+  std::cout << "Processus terminé " << std::endl;
+  return 0;
 }

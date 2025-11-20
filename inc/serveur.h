@@ -11,7 +11,7 @@
 #include <opencv2/opencv.hpp>
 #include <optional>
 #include <string>
-#include <sys/types.h> // NOUVEAU: Pour pid_t
+#include <sys/types.h>
 #include <thread>
 
 constexpr int SERVER_PORT{4099};
@@ -345,8 +345,8 @@ private:
   /// @brief PID du processus enfant actif (0 si aucun)
   pid_t _processusEnfantPid;
 
-  /// @brief Mutex pour protéger l'accès au PID enfant
-  std::mutex _enfantMutex;
+  /// @brief Mutex pour protéger l'accès au PID enfant (mutable pour const)
+  mutable std::mutex _enfantMutex;
 
   /// @brief Fonction exécutée par le thread de surveillance. Boucle infinie qui
   /// litl'état du GPIO avec debouncing.

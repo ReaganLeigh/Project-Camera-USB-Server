@@ -72,19 +72,19 @@ struct MessageClient {
 /// @brief Gère toutes les opérations réseau TCP/IP du serveur.
 class NetworkManager {
 public:
-  /// @brief Default Constructor
+  /// @brief Constructeur par défaut
   NetworkManager();
 
-  /// @brief Default Destructor
+  /// @brief Destructeur - ferme les sockets
   ~NetworkManager();
 
   /// @brief Constructeur de copie supprimé
-  /// @param
+  /// @param other Référence vers l'objet à copier
   NetworkManager(const NetworkManager &) = delete;
 
-  /// @brief
-  /// @param
-  /// @return
+  /// @brief Opérateur d'assignation supprimé
+  /// @param other Référence vers l'objet à assigner
+  /// @return Référence vers NetworkManager
   NetworkManager &operator=(const NetworkManager &) = delete;
 
   /// @brief Crée et configure le socket serveur. Configure SO_REUSEADDR, bind
@@ -123,31 +123,31 @@ public:
   /// @brief Ferme la connexion client.
   void FermerClient();
 
-  /// @brief
-  /// @return
+  /// @brief Écoute et interprète un message du client
+  /// @return Le message interprété, ou std::nullopt si erreur
   std::optional<MessageClient> EcouterLeClient() const;
 
-  /// @brief
-  /// @return
+  /// @brief Envoie 'o' pour confirmer la réception
+  /// @return true si succès, false sinon
   bool ConfirmerReception() const;
 
-  /// @brief
-  /// @return
+  /// @brief Envoie 'b' pour signaler une pression du bouton
+  /// @return true si succès, false sinon
   bool SignalerBoutonPresse() const;
 
-  /// @brief
-  /// @return
+  /// @brief Envoie 'd' pour signaler une lumière insuffisante
+  /// @return true si succès, false sinon
   bool SignalerLumiereInsuffisante() const;
 
-  /// @brief
-  /// @return
+  /// @brief Envoie 'p' pour signaler un problème d'équipement
+  /// @return true si succès, false sinon
   bool SignalerProblemeEquipement() const;
 
 private:
-  /// @brief
+  /// @brief Descripteur du socket serveur
   int _serverFd;
 
-  /// @brief
+  /// @brief Descripteur du socket client
   int _clientSocket;
 
   /// @brief Crée le socket TCP.
@@ -184,19 +184,19 @@ private:
 /// @brief Gère l'ouverture, configuration et capture d'images depuis la caméra
 class CameraManager {
 public:
-  /// @brief
+  /// @brief Constructeur par défaut
   CameraManager();
 
-  /// @brief
+  /// @brief Destructeur - ferme la caméra
   ~CameraManager();
 
-  /// @brief
-  /// @param
+  /// @brief Constructeur de copie supprimé
+  /// @param other Référence vers l'objet à copier
   CameraManager(const CameraManager &) = delete;
 
-  /// @brief
-  /// @param
-  /// @return
+  /// @brief Opérateur d'assignation supprimé
+  /// @param other Référence vers l'objet à assigner
+  /// @return Référence vers CameraManager
   CameraManager &operator=(const CameraManager &) = delete;
 
   /// @brief Ouvre la caméra et configure la résolution par défaut.
@@ -213,12 +213,12 @@ public:
   /// @return true si succès, false sinon
   bool CapturerImage(cv::Mat &frame);
 
-  /// @brief
-  /// @return
+  /// @brief Prend une photo et la retourne
+  /// @return L'image capturée, ou std::nullopt si erreur
   std::optional<cv::Mat> PrendrePhoto();
 
 private:
-  /// @brief
+  /// @brief Objet de capture vidéo OpenCV
   cv::VideoCapture _camera;
 };
 
@@ -247,11 +247,11 @@ public:
   /// @brief Réinitialise le compteur d'images à 0.
   void ReinitialiserCompteur();
 
-  /// @brief
+  /// @brief Vide le répertoire et réinitialise le compteur
   void RecommencerAZero();
 
 private:
-  /// @brief
+  /// @brief Compteur pour nommer les images (image-N.png)
   int _compteurImages;
 };
 
@@ -261,19 +261,19 @@ private:
 /// détecte les pressions. Thread-safe via mutex.
 class GpioManager {
 public:
-  /// @brief
+  /// @brief Constructeur par défaut
   GpioManager();
 
-  /// @brief
+  /// @brief Destructeur - arrête la surveillance
   ~GpioManager();
 
-  /// @brief
-  /// @param
+  /// @brief Constructeur de copie supprimé (non-copiable)
+  /// @param other Référence vers l'objet à copier
   GpioManager(const GpioManager &) = delete;
 
-  /// @brief
-  /// @param
-  /// @return
+  /// @brief Opérateur d'assignation supprimé (non-assignable)
+  /// @param other Référence vers l'objet à assigner
+  /// @return Référence vers GpioManager
   GpioManager &operator=(const GpioManager &) = delete;
 
   /// @brief Démarre la surveillance du bouton dans un thread séparé.
@@ -297,24 +297,24 @@ public:
   /// @return true si disponible, false sinon
   bool EstDisponible() const;
 
-  /// @brief
-  /// @return
+  /// @brief Vérifie l'état du bouton
+  /// @return true si pressé, false sinon
   bool QuelquunAPresse();
 
 private:
-  /// @brief
+  /// @brief Indique si le bouton est pressé
   bool _boutonEnfonce;
 
-  /// @brief
+  /// @brief Mutex pour protéger l'accès au flag
   std::mutex _boutonMutex;
 
-  /// @brief
+  /// @brief Indique si le thread est actif
   bool _threadActif;
 
-  /// @brief
+  /// @brief Indique si le GPIO est disponible
   bool _gpioDisponible;
 
-  /// @brief
+  /// @brief Thread de surveillance du bouton
   std::thread _threadBouton;
 
   /// @brief Fonction exécutée par le thread de surveillance. Boucle infinie qui
@@ -357,10 +357,10 @@ public:
   bool MaxIterationsAtteint() const;
 
 private:
-  /// @brief
+  /// @brief Itération courante dans la séquence
   int _iterationActuelle;
 
-  /// @brief
+  /// @brief Séquence de Fibonacci pour les délais
   static const int _fibonacci[FIBONACCI_MAX_ITERATIONS];
 };
 
@@ -401,70 +401,70 @@ public:
   /// @return true si succès, false sinon
   bool TraiterBouton();
 
-  /// @brief
-  /// @param message
-  /// @param derniereImage
-  /// @param imageMutex
-  /// @return
+  /// @brief Répond au message reçu du client
+  /// @param message Le message interprété
+  /// @param derniereImage Référence vers l'image courante
+  /// @param imageMutex Mutex pour protéger l'image
+  /// @return true pour continuer, false pour arrêter
   bool RepondreAuMessage(const MessageClient &message, cv::Mat &derniereImage,
                          std::mutex &imageMutex);
 
 private:
-  /// @brief
+  /// @brief Référence vers le gestionnaire réseau
   NetworkManager &_network;
 
-  /// @brief
+  /// @brief Référence vers le gestionnaire caméra
   CameraManager &_camera;
 
-  /// @brief
+  /// @brief Référence vers le gestionnaire d'images
   ImageManager &_imageManager;
 
-  /// @brief
+  /// @brief Référence vers le gestionnaire GPIO
   GpioManager &_gpio;
 
-  /// @brief
+  /// @brief Référence vers le gestionnaire photorésistance
   PhotoresistorManager &_photoresistor;
 
-  /// @brief
+  /// @brief Nombre de cycles restants avant vérification
   int _cyclesRestants;
 
-  /// @brief
-  /// @param derniereImage
-  /// @param imageMutex
-  /// @return
+  /// @brief Envoie une image au client
+  /// @param derniereImage Référence vers l'image à envoyer
+  /// @param imageMutex Mutex pour protéger l'image
+  /// @return true si succès, false sinon
   bool EnvoyerUneImage(cv::Mat &derniereImage, std::mutex &imageMutex);
 
-  /// @brief
-  /// @return
+  /// @brief Change la résolution de la caméra
+  /// @return true si succès, false sinon
   bool ChangerLaResolution();
 
-  /// @brief
-  /// @return
+  /// @brief Prépare l'arrêt du serveur
+  /// @return false (pour arrêter la boucle)
   bool PreparerArret();
 
-  /// @brief
-  /// @return
+  /// @brief Renseigne le client sur l'état du bouton
+  /// @return true si succès, false sinon
   bool RenseignerSurBouton();
 };
 
-/// @struct
-/// @brief
+/// @struct ConfigurationServeur
+/// @brief Regroupe les références vers les gestionnaires du serveur
 struct ConfigurationServeur {
-  /// @brief
+  /// @brief Référence vers le gestionnaire réseau
   NetworkManager &reseau;
 
-  /// @brief
+  /// @brief Référence vers le gestionnaire caméra
   CameraManager &camera;
 
-  /// @brief
+  /// @brief Référence vers le gestionnaire d'images
   ImageManager &images;
 
-  /// @brief
+  /// @brief Référence vers le gestionnaire GPIO
   GpioManager &gpio;
 
-  /// @brief
+  /// @brief Référence vers la dernière photo capturée
   cv::Mat &dernierePhoto;
 
-  /// @brief
+  /// @brief Référence vers le mutex de protection
   std::mutex &verrou;
 };

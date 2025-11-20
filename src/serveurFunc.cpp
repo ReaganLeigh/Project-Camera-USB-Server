@@ -43,7 +43,6 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
   if (_cyclesRestants > 0) {
     _cyclesRestants--;
 
-
     if (_cyclesRestants == 0 && _photoresistor.MaxIterationsAtteint()) {
       std::cout << "Mise à l'arrêt d'urgence" << std::endl;
       _network.SignalerProblemeEquipement();
@@ -75,7 +74,6 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
     }
     return true;
   }
-
 
   _photoresistor.ReinitialiserIterations();
   _cyclesRestants = 0;

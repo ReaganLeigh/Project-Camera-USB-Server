@@ -125,12 +125,32 @@ bool ProtocolHandler::RenseignerSurBouton() {
     return _network.ConfirmerReception();
   }
 
+  if (_gpio.ProcessusEnfantActif()) {
+    std::cout << "Processus enfant actif - bouton ignoré" << std::endl;
+    return _network.ConfirmerReception();
+  }
+
   if (_gpio.QuelquunAPresse()) {
+    std::cout << "Bouton relâché" << std::endl;
+
     if (!_network.SignalerBoutonPresse()) {
       std::cerr << "Échec d'envoi de l'état du bouton" << std::endl;
       return false;
     }
     std::cout << "Pression du bouton signalée au client" << std::endl;
+    pid_t pid = fork();
+
+    if (pid < 0) {
+      std::cerr << "Erreur lors du fork()" << std::endl;
+      return false;
+    }
+
+    if (pid == 0) {
+      exit(ProcessusEnfantAuthentification());
+    }
+
+    _gpio.DefinirProcessusEnfant(pid);
+
     return true;
   }
 

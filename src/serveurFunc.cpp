@@ -39,27 +39,17 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
 
 bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
                                       std::mutex &imageMutex) {
-  if (!_photoresistor.LumiereEstSuffisante()) {
-    if (_cyclesRestants > 0) {
-      _cyclesRestants--;
-    }
 
-    if (_cyclesRestants == 0) {
-      int delai = _photoresistor.ObtenirDelaiActuel();
-      std::cout << "Lumière insuffisante : délai " << delai << " s"
-                << std::endl;
-      _cyclesRestants = delai * 33;
+  if (_cyclesRestants > 0) {
+    _cyclesRestants--;
 
-      _photoresistor.IterationSuivante();
 
-      if (_photoresistor.MaxIterationsAtteint()) {
-        std::cout << "Mise à l'arrêt d'urgence" << std::endl;
-        _network.SignalerProblemeEquipement();
-        std::cout << "Fin urgence" << std::endl;
-        _photoresistor.ReinitialiserIterations();
-        _cyclesRestants = 0;
-        return false;
-      }
+    if (_cyclesRestants == 0 && _photoresistor.MaxIterationsAtteint()) {
+      std::cout << "Mise à l'arrêt d'urgence" << std::endl;
+      _network.SignalerProblemeEquipement();
+      std::cout << "Fin urgence" << std::endl;
+      _photoresistor.ReinitialiserIterations();
+      return false;
     }
 
     if (!_network.SignalerLumiereInsuffisante()) {
@@ -69,6 +59,23 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
     }
     return true;
   }
+
+  if (!_photoresistor.LumiereEstSuffisante()) {
+
+    int delai = _photoresistor.ObtenirDelaiActuel();
+    std::cout << "Lumiere insuffisante : delai " << delai << " s" << std::endl;
+    _cyclesRestants = delai * 33;
+
+    _photoresistor.IterationSuivante();
+
+    if (!_network.SignalerLumiereInsuffisante()) {
+      std::cerr << "Échec d'envoi du signal de lumière insuffisante"
+                << std::endl;
+      return false;
+    }
+    return true;
+  }
+
 
   _photoresistor.ReinitialiserIterations();
   _cyclesRestants = 0;

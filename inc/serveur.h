@@ -1,3 +1,12 @@
+/// @file serveur.h
+/// @brief Déclarations des classes et structures pour le serveur de
+/// surveillance vidéo
+/// @authors Reagan Li et Gabriel Suarez Munix
+/// @date 2025/11/20
+/// @note Système de surveillance vidéo serveur utilisant TCP/IP, OpenCV et
+/// GPIO.Le serveur fonctionne sur Odroid-C2 et capture des images de la caméra
+/// USB pour les transmettre au client. Gère également la détection de
+/// luminosité via photorésistance et le contrôle GPIO des boutons.
 #include <mutex>
 #include <opencv2/opencv.hpp>
 #include <optional>

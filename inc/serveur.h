@@ -18,19 +18,40 @@ constexpr const char *PHOTORESISTOR_PATH{
 constexpr int LIGHT_THRESHOLD{950};
 constexpr int FIBONACCI_MAX_ITERATIONS{9};
 
+/// @enum IntentionClient
+/// @brief Énumération des intentions possibles du client
 enum class IntentionClient {
+  ///@brief Demande une nouvelle image
   VeutUneImage,
+
+  /// @brief Demande un changement de résolution
   VeutChangerResolution,
+
+  /// @brief Demande l'arrêt du serveur
   VeutArreter,
+
+  /// @brief Demande l'état du bouton GPIO
   DemandeEtatBouton,
+
+  /// @brief Message non reconnu
   Inconnue
 };
 
+/// @struct MessageClient
+/// @brief Représente un message reçu du client avec son intention
 struct MessageClient {
+  /// @brief L'intention interprétée
   IntentionClient intention;
+
+  /// @brief Le caractère reçu
   char caractere;
+
+  /// @brief Indique si le message est valide
   bool estValide;
 
+  /// @brief Interprète un caractère en message client
+  /// @param c Le caractère à interpréter
+  /// @return Structure MessageClient avec l'intention et la validité
   static MessageClient Interpreter(char c) {
     switch (c) {
     case 'c':
@@ -53,9 +74,17 @@ class NetworkManager {
 public:
   /// @brief Default Constructor
   NetworkManager();
+
   /// @brief Default Destructor
   ~NetworkManager();
+
+  /// @brief Constructeur de copie supprimé
+  /// @param
   NetworkManager(const NetworkManager &) = delete;
+
+  /// @brief
+  /// @param
+  /// @return
   NetworkManager &operator=(const NetworkManager &) = delete;
 
   /// @brief Crée et configure le socket serveur. Configure SO_REUSEADDR, bind
@@ -94,14 +123,31 @@ public:
   /// @brief Ferme la connexion client.
   void FermerClient();
 
+  /// @brief
+  /// @return
   std::optional<MessageClient> EcouterLeClient() const;
+
+  /// @brief
+  /// @return
   bool ConfirmerReception() const;
+
+  /// @brief
+  /// @return
   bool SignalerBoutonPresse() const;
+
+  /// @brief
+  /// @return
   bool SignalerLumiereInsuffisante() const;
+
+  /// @brief
+  /// @return
   bool SignalerProblemeEquipement() const;
 
 private:
+  /// @brief
   int _serverFd;
+
+  /// @brief
   int _clientSocket;
 
   /// @brief Crée le socket TCP.
@@ -138,9 +184,19 @@ private:
 /// @brief Gère l'ouverture, configuration et capture d'images depuis la caméra
 class CameraManager {
 public:
+  /// @brief
   CameraManager();
+
+  /// @brief
   ~CameraManager();
+
+  /// @brief
+  /// @param
   CameraManager(const CameraManager &) = delete;
+
+  /// @brief
+  /// @param
+  /// @return
   CameraManager &operator=(const CameraManager &) = delete;
 
   /// @brief Ouvre la caméra et configure la résolution par défaut.
@@ -157,9 +213,12 @@ public:
   /// @return true si succès, false sinon
   bool CapturerImage(cv::Mat &frame);
 
+  /// @brief
+  /// @return
   std::optional<cv::Mat> PrendrePhoto();
 
 private:
+  /// @brief
   cv::VideoCapture _camera;
 };
 
@@ -188,9 +247,11 @@ public:
   /// @brief Réinitialise le compteur d'images à 0.
   void ReinitialiserCompteur();
 
+  /// @brief
   void RecommencerAZero();
 
 private:
+  /// @brief
   int _compteurImages;
 };
 
@@ -200,9 +261,19 @@ private:
 /// détecte les pressions. Thread-safe via mutex.
 class GpioManager {
 public:
+  /// @brief
   GpioManager();
+
+  /// @brief
   ~GpioManager();
+
+  /// @brief
+  /// @param
   GpioManager(const GpioManager &) = delete;
+
+  /// @brief
+  /// @param
+  /// @return
   GpioManager &operator=(const GpioManager &) = delete;
 
   /// @brief Démarre la surveillance du bouton dans un thread séparé.
@@ -226,13 +297,24 @@ public:
   /// @return true si disponible, false sinon
   bool EstDisponible() const;
 
+  /// @brief
+  /// @return
   bool QuelquunAPresse();
 
 private:
+  /// @brief
   bool _boutonEnfonce;
+
+  /// @brief
   std::mutex _boutonMutex;
+
+  /// @brief
   bool _threadActif;
+
+  /// @brief
   bool _gpioDisponible;
+
+  /// @brief
   std::thread _threadBouton;
 
   /// @brief Fonction exécutée par le thread de surveillance. Boucle infinie qui
@@ -275,7 +357,10 @@ public:
   bool MaxIterationsAtteint() const;
 
 private:
+  /// @brief
   int _iterationActuelle;
+
+  /// @brief
   static const int _fibonacci[FIBONACCI_MAX_ITERATIONS];
 };
 
@@ -316,27 +401,70 @@ public:
   /// @return true si succès, false sinon
   bool TraiterBouton();
 
+  /// @brief
+  /// @param message
+  /// @param derniereImage
+  /// @param imageMutex
+  /// @return
   bool RepondreAuMessage(const MessageClient &message, cv::Mat &derniereImage,
                          std::mutex &imageMutex);
 
 private:
+  /// @brief
   NetworkManager &_network;
+
+  /// @brief
   CameraManager &_camera;
+
+  /// @brief
   ImageManager &_imageManager;
+
+  /// @brief
   GpioManager &_gpio;
+
+  /// @brief
   PhotoresistorManager &_photoresistor;
+
+  /// @brief
   int _cyclesRestants;
+
+  /// @brief
+  /// @param derniereImage
+  /// @param imageMutex
+  /// @return
   bool EnvoyerUneImage(cv::Mat &derniereImage, std::mutex &imageMutex);
+
+  /// @brief
+  /// @return
   bool ChangerLaResolution();
+
+  /// @brief
+  /// @return
   bool PreparerArret();
+
+  /// @brief
+  /// @return
   bool RenseignerSurBouton();
 };
 
+/// @struct
+/// @brief
 struct ConfigurationServeur {
+  /// @brief
   NetworkManager &reseau;
+
+  /// @brief
   CameraManager &camera;
+
+  /// @brief
   ImageManager &images;
+
+  /// @brief
   GpioManager &gpio;
+
+  /// @brief
   cv::Mat &dernierePhoto;
+
+  /// @brief
   std::mutex &verrou;
 };

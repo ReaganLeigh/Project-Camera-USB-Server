@@ -9,6 +9,7 @@
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
 
@@ -165,3 +166,65 @@ bool ProtocolHandler::TraiterContinue(cv::Mat &derniereImage,
 bool ProtocolHandler::TraiterKill() { return PreparerArret(); }
 bool ProtocolHandler::TraiterResolution() { return ChangerLaResolution(); }
 bool ProtocolHandler::TraiterBouton() { return RenseignerSurBouton(); }
+
+int ProtocolHandler::ProcessusEnfantAuthentification() {
+  std::cout << "Démarrage processus authentification" << std::endl;
+  int authServerFd = socket(AF_INET, SOCK_STREAM, 0);
+  if (authServerFd == -1) {
+    std::cerr << "Échec création socket" << std::endl;
+    return 1;
+  }
+
+  int opt = 1;
+  if (setsockopt(authServerFd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) <
+      0) {
+    std::cerr << "Échec setsockopt" << std::endl;
+    close(authServerFd);
+    return 1;
+  }
+
+  sockaddr_in authAddr{};
+  authAddr.sin_family = AF_INET;
+  authAddr.sin_addr.s_addr = INADDR_ANY;
+  authAddr.sin_port = htons(AUTH_PORT);
+
+  if (bind(authServerFd, (sockaddr *)&authAddr, sizeof(authAddr)) < 0) {
+    std::cerr << "Échec bind sur port " << AUTH_PORT << std::endl;
+    perror("bind");
+    close(authServerFd);
+    return 1;
+  }
+
+  std::cout << "Socket bind sur port " << AUTH_PORT << std::endl;
+
+  if (listen(authServerFd, 1) < 0) {
+    std::cerr << "Échec listen" << std::endl;
+    close(authServerFd);
+    return 1;
+  }
+
+  std::cout << "En attente de connexion sur port " << AUTH_PORT << "..."
+            << std::endl;
+
+  int authClientFd = accept(authServerFd, nullptr, nullptr);
+  if (authClientFd < 0) {
+    std::cerr << "Échec accept" << std::endl;
+    close(authServerFd);
+    return 1;
+  }
+
+  std::cout << "Client enfant connecté!" << std::endl;
+
+  char resultat;
+  int bytesReceived = recv(authClientFd, &resultat, 1, 0);
+
+  close(authClientFd);
+  close(authServerFd);
+
+  if (bytesReceived != 1) {
+    std::cerr << "Échec réception résultat" << std::endl;
+    return 1;
+  }
+
+  std::cout << "Résultat reçu = '" << resultat << "'" << std::endl;
+}

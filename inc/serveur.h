@@ -316,6 +316,10 @@ public:
   /// @return true si pressé, false sinon
   bool QuelquunAPresse();
 
+  void DefinirProcessusEnfant(pid_t pid);
+  bool ProcessusEnfantActif() const;
+  void EffacerProcessusEnfant();
+
 private:
   /// @brief Indique si le bouton est pressé
   bool _boutonEnfonce;
@@ -339,6 +343,9 @@ private:
   /// @param imageMutex Référence vers le mutex de l'image
   void ThreadSurveillance(ImageManager &imageManager, cv::Mat &derniereImage,
                           std::mutex &imageMutex);
+
+  pid_t _processusEnfantPid;
+  std::mutex _enfantMutex;
 };
 
 /// @class PhotoresistorManager

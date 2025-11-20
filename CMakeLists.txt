@@ -26,7 +26,12 @@ include_directories(${GPIOD_INCLUDE_DIRS})
 # Add executable
 add_executable(serveur 
     src/serveur.cpp                
-    src/serveurFunc.cpp      
+    src/serveurFunc.cpp     
+    src/serveurCameraManager.cpp 
+    src/serveurGpioManager.cpp
+    src/serveurImageManager.cpp
+    src/serveurNetworkManager.cpp
+    src/serveurPhotoresistorManager.cpp
 )
 
 # Link libraries

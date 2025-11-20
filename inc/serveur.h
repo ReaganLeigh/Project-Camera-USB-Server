@@ -490,3 +490,40 @@ struct ConfigurationServeur {
   /// @brief Référence vers le mutex de protection
   std::mutex &verrou;
 };
+
+class BuzzerManager {
+public:
+  /// @brief Configure le PWM
+  /// @return
+  bool Initialiser(); // Configure le PWM
+
+  /// @brief 3 notes × 0.5s
+  void JouerSequenceValidation();
+
+  /// @brief 1 note × 3s
+  void JouerSequenceBlocage();
+
+private:
+  /// @brief Active le PWM
+  /// @return
+  bool Activer();
+
+  /// @brief Désactive le PWM
+  void Desactiver();
+
+  /// @brief // Configure freq/duty cycle
+  /// @param freq
+  /// @param duty
+  /// @return
+  bool Configurer(int freq, int duty);
+
+  /// @brief Joue pendant X ms
+  /// @param dureeMs
+  void JouerSon(int dureeMs);
+
+  /// @brief État d'initialisation
+  bool _initialise;
+
+  /// @brief  PWM exporté
+  bool _exporte;
+};

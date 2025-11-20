@@ -11,7 +11,7 @@
 #include <opencv2/opencv.hpp>
 #include <optional>
 #include <string>
-#include <sys/types.h>
+#include <sys/types.h> // NOUVEAU: Pour pid_t
 #include <thread>
 
 constexpr int SERVER_PORT{4099};
@@ -27,7 +27,6 @@ constexpr const char *PHOTORESISTOR_PATH{
     "/sys/bus/iio/devices/iio:device0/in_voltage0_raw"};
 constexpr int LIGHT_THRESHOLD{950};
 constexpr int FIBONACCI_MAX_ITERATIONS{9};
-
 constexpr int AUTH_PORT{4098};
 constexpr const char *PWM_CHIP_PATH{"/sys/class/pwm/pwmchip0"};
 constexpr int PWM_CHANNEL{0};
@@ -282,11 +281,11 @@ public:
   /// @brief Destructeur - arrête la surveillance
   ~GpioManager();
 
-  /// @brief Constructeur de copie supprimé (non-copiable)
+  /// @brief Constructeur de copie supprimé
   /// @param other Référence vers l'objet à copier
   GpioManager(const GpioManager &) = delete;
 
-  /// @brief Opérateur d'assignation supprimé (non-assignable)
+  /// @brief Opérateur d'assignation supprimé
   /// @param other Référence vers l'objet à assigner
   /// @return Référence vers GpioManager
   GpioManager &operator=(const GpioManager &) = delete;
@@ -316,8 +315,15 @@ public:
   /// @return true si pressé, false sinon
   bool QuelquunAPresse();
 
+  /// @brief Définit le PID du processus enfant actif
+  /// @param pid Le PID du processus enfant
   void DefinirProcessusEnfant(pid_t pid);
+
+  /// @brief Vérifie si un processus enfant est actif
+  /// @return true si un enfant est actif, false sinon
   bool ProcessusEnfantActif() const;
+
+  /// @brief Efface le PID du processus enfant
   void EffacerProcessusEnfant();
 
 private:
@@ -336,6 +342,12 @@ private:
   /// @brief Thread de surveillance du bouton
   std::thread _threadBouton;
 
+  /// @brief PID du processus enfant actif (0 si aucun)
+  pid_t _processusEnfantPid;
+
+  /// @brief Mutex pour protéger l'accès au PID enfant
+  std::mutex _enfantMutex;
+
   /// @brief Fonction exécutée par le thread de surveillance. Boucle infinie qui
   /// litl'état du GPIO avec debouncing.
   /// @param imageManager Référence vers le gestionnaire d'images
@@ -343,9 +355,6 @@ private:
   /// @param imageMutex Référence vers le mutex de l'image
   void ThreadSurveillance(ImageManager &imageManager, cv::Mat &derniereImage,
                           std::mutex &imageMutex);
-
-  pid_t _processusEnfantPid;
-  std::mutex _enfantMutex;
 };
 
 /// @class PhotoresistorManager
@@ -384,6 +393,61 @@ private:
 
   /// @brief Séquence de Fibonacci pour les délais
   static const int _fibonacci[FIBONACCI_MAX_ITERATIONS];
+};
+
+/// @class BuzzerManager
+/// @brief Gère le contrôle du buzzer via l'interface PWM
+class BuzzerManager {
+public:
+  /// @brief Constructeur par défaut
+  BuzzerManager();
+
+  /// @brief Destructeur - désactive le PWM
+  ~BuzzerManager();
+
+  /// @brief Constructeur de copie supprimé
+  /// @param other Référence vers l'objet à copier
+  BuzzerManager(const BuzzerManager &) = delete;
+
+  /// @brief Opérateur d'assignation supprimé
+  /// @param other Référence vers l'objet à assigner
+  /// @return Référence vers BuzzerManager
+  BuzzerManager &operator=(const BuzzerManager &) = delete;
+
+  /// @brief Initialise le PWM pour le buzzer
+  /// @return true si succès, false sinon
+  bool Initialiser();
+
+  /// @brief Joue une séquence de validation (3 notes de 0.5s avec pause de
+  /// 0.5s)
+  void JouerSequenceValidation();
+
+  /// @brief Joue une séquence de blocage (1 note de 3s)
+  void JouerSequenceBlocage();
+
+private:
+  /// @brief Active le PWM
+  /// @return true si succès, false sinon
+  bool Activer();
+
+  /// @brief Désactive le PWM
+  void Desactiver();
+
+  /// @brief Configure la fréquence et le duty cycle
+  /// @param frequence Fréquence en Hz
+  /// @param dutyCycle Duty cycle en pourcentage (0-100)
+  /// @return true si succès, false sinon
+  bool Configurer(int frequence, int dutyCycle);
+
+  /// @brief Joue un son pendant une durée donnée
+  /// @param dureeMs Durée en millisecondes
+  void JouerSon(int dureeMs);
+
+  /// @brief Indique si le PWM est initialisé
+  bool _initialise;
+
+  /// @brief Indique si le PWM est exporté
+  bool _exporte;
 };
 
 /// @class ProtocolHandler
@@ -467,6 +531,10 @@ private:
   /// @brief Renseigne le client sur l'état du bouton
   /// @return true si succès, false sinon
   bool RenseignerSurBouton();
+
+  /// @brief Fonction exécutée par le processus enfant pour l'authentification
+  /// @return Code de sortie du processus enfant
+  static int ProcessusEnfantAuthentification();
 };
 
 /// @struct ConfigurationServeur
@@ -489,41 +557,4 @@ struct ConfigurationServeur {
 
   /// @brief Référence vers le mutex de protection
   std::mutex &verrou;
-};
-
-class BuzzerManager {
-public:
-  /// @brief Configure le PWM
-  /// @return
-  bool Initialiser(); // Configure le PWM
-
-  /// @brief 3 notes × 0.5s
-  void JouerSequenceValidation();
-
-  /// @brief 1 note × 3s
-  void JouerSequenceBlocage();
-
-private:
-  /// @brief Active le PWM
-  /// @return
-  bool Activer();
-
-  /// @brief Désactive le PWM
-  void Desactiver();
-
-  /// @brief // Configure freq/duty cycle
-  /// @param freq
-  /// @param duty
-  /// @return
-  bool Configurer(int freq, int duty);
-
-  /// @brief Joue pendant X ms
-  /// @param dureeMs
-  void JouerSon(int dureeMs);
-
-  /// @brief État d'initialisation
-  bool _initialise;
-
-  /// @brief  PWM exporté
-  bool _exporte;
 };

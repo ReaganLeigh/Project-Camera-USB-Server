@@ -18,40 +18,19 @@ constexpr const char *PHOTORESISTOR_PATH{
 constexpr int LIGHT_THRESHOLD{950};
 constexpr int FIBONACCI_MAX_ITERATIONS{9};
 
-/// @enum IntentionClient
-/// @brief Intentions possibles du client selon les commandes reçues
 enum class IntentionClient {
-  /// @brief Demande une image ('c')
   VeutUneImage,
-
-  /// @brief Demande un changement de résolution ('r')
   VeutChangerResolution,
-
-  /// @brief Demande l'arrêt du serveur ('k')
   VeutArreter,
-
-  /// @brief Demande l'état du bouton GPIO ('b')
   DemandeEtatBouton,
-
-  /// @brief Commande non reconnue
   Inconnue
 };
 
-/// @struct MessageClient
-/// @brief Représente un message reçu du client avec son interprétation
 struct MessageClient {
-  /// @brief L'intention détectée du client
   IntentionClient intention;
-
-  /// @brief Le caractère reçu
   char caractere;
-
-  /// @return true si le message est reconnu
   bool estValide;
 
-  /// @brief Interprète un caractère reçu et détermine l'intention du client
-  /// @param c Le caractère à interpréter
-  /// @return Structure MessageClient contenant l'intention et la validité
   static MessageClient Interpreter(char c) {
     switch (c) {
     case 'c':
@@ -76,9 +55,7 @@ public:
   NetworkManager();
   /// @brief Default Destructor
   ~NetworkManager();
-
   NetworkManager(const NetworkManager &) = delete;
-
   NetworkManager &operator=(const NetworkManager &) = delete;
 
   /// @brief Crée et configure le socket serveur. Configure SO_REUSEADDR, bind
@@ -117,25 +94,10 @@ public:
   /// @brief Ferme la connexion client.
   void FermerClient();
 
-  /// @brief Écoute et reçoit un message du client.
-  /// @return Le message interprété, ou std::nullopt si erreur
   std::optional<MessageClient> EcouterLeClient() const;
-
-  /// @brief Envoie 'o' pour confirmer la réception.
-  /// @return true si succès, false sinon
   bool ConfirmerReception() const;
-
-  /// @brief Envoie 'b' pour signaler que le bouton a été pressé.
-  /// @return true si succès, false sinon
   bool SignalerBoutonPresse() const;
-
-  /// @brief Envoie 'd' pour signaler lumière insuffisante (mode sombre).
-  /// @return true si succès, false sinon
   bool SignalerLumiereInsuffisante() const;
-
-  /// @brief Envoie 'p' pour signaler un problème d'équipement (arrêt
-  /// d'urgence).
-  /// @return true si succès, false sinon
   bool SignalerProblemeEquipement() const;
 
 private:
@@ -146,7 +108,7 @@ private:
   /// @return Le descripteur du socket, ou -1 si erreur
   int CreerSocket() const;
 
-  /// @brief Configure SO_REUSEADDR.
+  /// @brief Configure SO_REUSEADDR et SO_REUSEPORT.
   /// @param serverFd Le descripteur du socket à configurer
   /// @return true si succès, false sinon
   bool ConfigurerSocketReuseAddr(int serverFd) const;
@@ -176,13 +138,9 @@ private:
 /// @brief Gère l'ouverture, configuration et capture d'images depuis la caméra
 class CameraManager {
 public:
-  /// @brief Constructeur par défaut.
   CameraManager();
-  /// @brief Destructeur par défaut.
   ~CameraManager();
-
   CameraManager(const CameraManager &) = delete;
-
   CameraManager &operator=(const CameraManager &) = delete;
 
   /// @brief Ouvre la caméra et configure la résolution par défaut.
@@ -199,8 +157,6 @@ public:
   /// @return true si succès, false sinon
   bool CapturerImage(cv::Mat &frame);
 
-  /// @brief Capture une photo et la retourne.
-  /// @return L'image capturée, ou std::nullopt si erreur
   std::optional<cv::Mat> PrendrePhoto();
 
 private:
@@ -232,7 +188,6 @@ public:
   /// @brief Réinitialise le compteur d'images à 0.
   void ReinitialiserCompteur();
 
-  /// @brief Vide le répertoire et réinitialise le compteur à 0.
   void RecommencerAZero();
 
 private:
@@ -271,8 +226,6 @@ public:
   /// @return true si disponible, false sinon
   bool EstDisponible() const;
 
-  /// @brief Vérifie si le bouton a été pressé et réinitialise le flag.
-  /// @return true si le bouton a été pressé, false sinon
   bool QuelquunAPresse();
 
 private:
@@ -322,10 +275,7 @@ public:
   bool MaxIterationsAtteint() const;
 
 private:
-  /// @brief ///< Itération actuelle dans la suite de Fibonacci (0 à 9)
   int _iterationActuelle;
-  /// @brief Suite de Fibonacci pour les délais: {1, 1, 2, 3, 5, 8, 13, 21, 34}
-  /// secondes
   static const int _fibonacci[FIBONACCI_MAX_ITERATIONS];
 };
 
@@ -366,11 +316,6 @@ public:
   /// @return true si succès, false sinon
   bool TraiterBouton();
 
-  /// @brief Traite un message client et exécute l'action appropriée.
-  /// @param message Le message interprété du client
-  /// @param derniereImage Référence vers l'image courante
-  /// @param imageMutex Mutex pour protéger l'image
-  /// @return true pour continuer, false pour arrêter
   bool RepondreAuMessage(const MessageClient &message, cv::Mat &derniereImage,
                          std::mutex &imageMutex);
 
@@ -380,33 +325,13 @@ private:
   ImageManager &_imageManager;
   GpioManager &_gpio;
   PhotoresistorManager &_photoresistor;
-
-  /// @brief Capture et envoie une image au client.
-  /// @param derniereImage Référence vers l'image courante
-  /// @param imageMutex Mutex pour protéger l'image
-  /// @return true si succès, false sinon
+  int _cyclesRestants;
   bool EnvoyerUneImage(cv::Mat &derniereImage, std::mutex &imageMutex);
-
-  /// @brief Reçoit et applique une nouvelle résolution de la caméra.
-  /// @return true si succès, false sinon
   bool ChangerLaResolution();
-
-  /// @brief Prépare l'arrêt du serveur et envoie confirmation.
-  /// @return false (pour arrêter la boucle principale)
   bool PreparerArret();
-
-  /// @brief Vérifie l'état du bouton GPIO et informe le client.
-  /// @return true si succès, false sinon
   bool RenseignerSurBouton();
-
-  /// @brief Vérifie la luminosité et gère le mode sombre avec délais Fibonacci.
-  /// @return true si lumière suffisante, false si arrêt d'urgence
-  bool VerifierLumiere();
 };
 
-/// @struct ConfigurationServeur
-/// @brief Structure regroupant les références vers tous les gestionnaires du
-/// serveur. Utilisée pour passer facilement tous les composants nécessaires.
 struct ConfigurationServeur {
   NetworkManager &reseau;
   CameraManager &camera;

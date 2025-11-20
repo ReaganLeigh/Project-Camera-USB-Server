@@ -13,7 +13,8 @@
 #include <unistd.h>
 
 GpioManager::GpioManager()
-    : _boutonEnfonce{false}, _threadActif{false}, _gpioDisponible{false} {}
+    : _boutonEnfonce{false}, _threadActif{false}, _gpioDisponible{false},
+      _processusEnfantPid{0} {}
 
 GpioManager::~GpioManager() { ArreterSurveillance(); }
 
@@ -114,4 +115,22 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
   gpiod_line_release(line);
   gpiod_chip_close(chip);
   std::cout << "Surveillance du bouton-poussoir arrêtée" << std::endl;
+}
+
+void GpioManager::DefinirProcessusEnfant(pid_t pid) {
+  std::lock_guard<std::mutex> lock(_enfantMutex);
+  _processusEnfantPid = pid;
+  std::cout << "Processus enfant enregistré: PID = " << pid << std::endl;
+}
+
+bool GpioManager::ProcessusEnfantActif() const {
+  std::lock_guard<std::mutex> lock(_enfantMutex);
+  return (_processusEnfantPid > 0);
+}
+
+void GpioManager::EffacerProcessusEnfant() {
+  std::lock_guard<std::mutex> lock(_enfantMutex);
+  std::cout << "Processus enfant terminé: PID = " << _processusEnfantPid
+            << std::endl;
+  _processusEnfantPid = 0;
 }

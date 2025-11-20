@@ -11,6 +11,7 @@
 #include <opencv2/opencv.hpp>
 #include <optional>
 #include <string>
+#include <sys/types.h>
 #include <thread>
 
 constexpr int SERVER_PORT{4099};
@@ -26,6 +27,11 @@ constexpr const char *PHOTORESISTOR_PATH{
     "/sys/bus/iio/devices/iio:device0/in_voltage0_raw"};
 constexpr int LIGHT_THRESHOLD{950};
 constexpr int FIBONACCI_MAX_ITERATIONS{9};
+
+constexpr int AUTH_PORT{4098};
+constexpr const char *PWM_CHIP_PATH{"/sys/class/pwm/pwmchip0"};
+constexpr int PWM_CHANNEL{0};
+constexpr int BUZZER_FREQUENCY{1000};
 
 /// @enum IntentionClient
 /// @brief Énumération des intentions possibles du client

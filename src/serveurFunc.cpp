@@ -168,8 +168,9 @@ bool ProtocolHandler::RenseignerSurBouton() {
     if (pid == 0) {
       exit(ProcessusEnfantAuthentification());
     }
-
     _gpio.DefinirProcessusEnfant(pid);
+    std::cout << "Processus enfant créé (PID=" << pid
+              << ") pour authentification" << std::endl;
 
     return true;
   }

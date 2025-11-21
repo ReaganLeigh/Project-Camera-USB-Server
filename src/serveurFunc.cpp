@@ -139,6 +139,25 @@ bool ProtocolHandler::RenseignerSurBouton() {
       return false;
     }
     std::cout << "Pression du bouton signalée au client" << std::endl;
+
+    auto photoOpt = _camera.PrendrePhoto();
+    if (!photoOpt.has_value()) {
+      std::cerr << "Échec de capture d'image pour QR" << std::endl;
+      return false;
+    }
+
+    if (!_network.ConfirmerReception()) {
+      std::cerr << "Échec d'envoi 'o'" << std::endl;
+      return false;
+    }
+
+    if (!_network.EnvoyerImage(photoOpt.value())) {
+      std::cerr << "Échec d'envoi de l'image pour QR" << std::endl;
+      return false;
+    }
+
+    std::cout << "Image envoyée au client pour analyse QR" << std::endl;
+
     pid_t pid = fork();
 
     if (pid < 0) {

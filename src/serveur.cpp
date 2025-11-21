@@ -1,5 +1,6 @@
 #include "serveur.h"
 #include <iostream>
+#include <sys/wait.h>
 #include <thread>
 
 int main() {
@@ -40,6 +41,14 @@ int main() {
 
   bool leServeurTourne{true};
   while (leServeurTourne) {
+    int status;
+    pid_t terminatedPid = waitpid(-1, &status, WNOHANG);
+    if (terminatedPid > 0) {
+      std::cout << "Processus enfant terminé (PID=" << terminatedPid << ")"
+                << std::endl;
+      gpioManager.EffacerProcessusEnfant();
+    }
+
     auto messageOpt = networkManager.EcouterLeClient();
 
     if (!messageOpt.has_value()) {

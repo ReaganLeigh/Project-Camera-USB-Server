@@ -41,7 +41,6 @@ int main() {
 
   bool leServeurTourne{true};
   while (leServeurTourne) {
-    // Nettoyer les processus enfants zombies
     int status;
     pid_t terminatedPid = waitpid(-1, &status, WNOHANG);
     if (terminatedPid > 0) {

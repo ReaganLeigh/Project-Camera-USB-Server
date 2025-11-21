@@ -101,12 +101,28 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
 }
 
 bool ProtocolHandler::PreparerArret() {
+  if (!_photoresistor.LumiereEstSuffisante()) {
+    std::cout << "Arrêt refusé : lumière insuffisante" << std::endl;
+    return _network.SignalerLumiereInsuffisante();
+  }
+
   _network.EnvoyerCaractere('k');
   std::cout << "Arrêt demandé" << std::endl;
   return false;
 }
 
 bool ProtocolHandler::ChangerLaResolution() {
+  if (!_photoresistor.LumiereEstSuffisante()) {
+    std::cout << "Changement de résolution refusé : lumière insuffisante"
+              << std::endl;
+    return _network.SignalerLumiereInsuffisante();
+  }
+
+  if (!_network.ConfirmerReception()) {
+    std::cerr << "Échec d'envoi de l'autorisation" << std::endl;
+    return false;
+  }
+
   int width{0};
   int height{0};
 

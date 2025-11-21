@@ -41,6 +41,9 @@ enum class IntentionClient {
   /// @brief Demande un changement de résolution
   VeutChangerResolution,
 
+  /// @brief Définit les dimensions de résolution
+  DefinitResolution,
+
   /// @brief Demande l'arrêt du serveur
   VeutArreter,
 
@@ -74,6 +77,8 @@ struct MessageClient {
       return {IntentionClient::VeutArreter, c, true};
     case 'r':
       return {IntentionClient::VeutChangerResolution, c, true};
+    case 's':
+      return {IntentionClient::DefinitResolution, c, true};
     case 'b':
       return {IntentionClient::DemandeEtatBouton, c, true};
     default:
@@ -523,6 +528,10 @@ private:
   /// @brief Change la résolution de la caméra
   /// @return true si succès, false sinon
   bool ChangerLaResolution();
+
+  /// @brief Définit les dimensions de résolution
+  /// @return true si succès, false sinon
+  bool DefinirResolution();
 
   /// @brief Prépare l'arrêt du serveur
   /// @return false (pour arrêter la boucle)

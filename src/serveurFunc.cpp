@@ -29,6 +29,8 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
     return PreparerArret();
   case IntentionClient::VeutChangerResolution:
     return ChangerLaResolution();
+  case IntentionClient::DefinitResolution:
+    return DefinirResolution();
   case IntentionClient::DemandeEtatBouton:
     return RenseignerSurBouton();
   case IntentionClient::Inconnue:
@@ -118,11 +120,11 @@ bool ProtocolHandler::ChangerLaResolution() {
     return _network.SignalerLumiereInsuffisante();
   }
 
-  if (!_network.ConfirmerReception()) {
-    std::cerr << "Échec d'envoi de l'autorisation" << std::endl;
-    return false;
-  }
+  std::cout << "Changement de résolution autorisé" << std::endl;
+  return _network.ConfirmerReception();
+}
 
+bool ProtocolHandler::DefinirResolution() {
   int width{0};
   int height{0};
 

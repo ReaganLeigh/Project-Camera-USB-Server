@@ -263,12 +263,6 @@ public:
   /// @param image L'image à sauvegarder
   void SauvegarderImage(const cv::Mat &image);
 
-  /// @brief Réinitialise le compteur d'images à 0.
-  void ReinitialiserCompteur();
-
-  /// @brief Vide le répertoire et réinitialise le compteur
-  void RecommencerAZero();
-
 private:
   /// @brief Compteur pour nommer les images (image-N.png)
   int _compteurImages;

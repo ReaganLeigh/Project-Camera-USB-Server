@@ -54,7 +54,6 @@ bool NetworkManager::AccepterClient() {
     std::cerr << "Échec d'acceptation du client" << std::endl;
     return false;
   }
-  std::cout << "Client connecté" << std::endl;
   return true;
 }
 
@@ -163,7 +162,6 @@ bool NetworkManager::EcouterConnexions(int serverFd) const {
     std::cerr << "Échec de mise en écoute du socket" << std::endl;
     return false;
   }
-  std::cout << "Serveur en écoute sur le port " << SERVER_PORT << std::endl;
   return true;
 }
 

@@ -12,6 +12,7 @@
 #include "serveurGpioManager.h"
 #include "serveurImageManager.h"
 #include "serveurNetworkManager.h"
+#include "serveurPhotoresistorManager.h"
 #include <mutex>
 #include <opencv2/opencv.hpp>
 #include <optional>
@@ -19,10 +20,6 @@
 #include <sys/types.h>
 #include <thread>
 
-constexpr const char *PHOTORESISTOR_PATH{
-    "/sys/bus/iio/devices/iio:device0/in_voltage0_raw"};
-constexpr int LIGHT_THRESHOLD{950};
-constexpr int FIBONACCI_MAX_ITERATIONS{9};
 constexpr int AUTH_PORT{4098};
 constexpr const char *PWM_CHIP_PATH{"/sys/class/pwm/pwmchip0"};
 constexpr int PWM_CHANNEL{0};
@@ -81,44 +78,6 @@ struct MessageClient {
       return {IntentionClient::Inconnue, c, false};
     }
   }
-};
-
-/// @class PhotoresistorManager
-/// @brief Gère la lecture de la résistance photosensible via l'interface IIO.
-/// Implémente la logique de la suite de Fibonacci pour les délais.
-class PhotoresistorManager {
-public:
-  /// @brief Constructeur par défaut.
-  PhotoresistorManager();
-
-  /// @brief Lit la valeur actuelle de la photorésistance.
-  /// @return La valeur lue, ou std::nullopt si erreur
-  std::optional<int> LireValeur() const;
-
-  /// @brief Vérifie si la lumière est suffisante.
-  /// @return true si lumière suffisante, false sinon
-  bool LumiereEstSuffisante() const;
-
-  /// @brief Obtient le délai actuel selon la suite de Fibonacci.
-  /// @return Le délai en secondes
-  int ObtenirDelaiActuel() const;
-
-  /// @brief Passe à l'itération suivante de Fibonacci.
-  void IterationSuivante();
-
-  /// @brief Réinitialise les itérations à 0.
-  void ReinitialiserIterations();
-
-  /// @brief Vérifie si le nombre maximum d'itérations est atteint.
-  /// @return true si maximum atteint, false sinon
-  bool MaxIterationsAtteint() const;
-
-private:
-  /// @brief Itération courante dans la séquence
-  int _iterationActuelle;
-
-  /// @brief Séquence de Fibonacci pour les délais
-  static const int _fibonacci[FIBONACCI_MAX_ITERATIONS];
 };
 
 /// @class BuzzerManager

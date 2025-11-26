@@ -25,14 +25,19 @@ bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
   switch (message.intention) {
   case IntentionClient::VeutUneImage:
     return EnvoyerUneImage(derniereImage, imageMutex);
+
   case IntentionClient::VeutArreter:
     return PreparerArret();
+
   case IntentionClient::VeutChangerResolution:
     return ChangerLaResolution();
+
   case IntentionClient::DefinitResolution:
     return DefinirResolution();
+
   case IntentionClient::DemandeEtatBouton:
     return RenseignerSurBouton();
+
   case IntentionClient::Inconnue:
     std::cerr << "Commande inconnue reçue: " << message.caractere << std::endl;
     return true;
@@ -88,7 +93,6 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
   }
 
   cv::Mat photo = photoOpt.value();
-
   {
     std::lock_guard<std::mutex> lock(imageMutex);
     derniereImage = photo.clone();

@@ -76,8 +76,6 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
   }
 
   _gpioDisponible = true;
-  std::cout << "Surveillance du bouton-poussoir démarrée (ligne " << BUTTON_LINE
-            << ")" << std::endl;
 
   int dernierEtat = gpiod_line_get_value(line);
   const auto tempsDebounce = std::chrono::milliseconds(15);
@@ -92,7 +90,7 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
         if (etatActuel == 1) {
           std::lock_guard<std::mutex> lock(_boutonMutex);
           _boutonEnfonce = true;
-          std::cout << "Bouton pressé détecté" << std::endl;
+          std::cout << "Bouton pesé " << std::endl;
 
           {
             std::lock_guard<std::mutex> imgLock(imageMutex);
@@ -114,13 +112,11 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
 
   gpiod_line_release(line);
   gpiod_chip_close(chip);
-  std::cout << "Surveillance du bouton-poussoir arrêtée" << std::endl;
 }
 
 void GpioManager::DefinirProcessusEnfant(pid_t pid) {
   std::lock_guard<std::mutex> lock(_enfantMutex);
   _processusEnfantPid = pid;
-  std::cout << "Processus enfant enregistré: PID = " << pid << std::endl;
 }
 
 bool GpioManager::ProcessusEnfantActif() const {
@@ -130,7 +126,5 @@ bool GpioManager::ProcessusEnfantActif() const {
 
 void GpioManager::EffacerProcessusEnfant() {
   std::lock_guard<std::mutex> lock(_enfantMutex);
-  std::cout << "Processus enfant terminé: PID = " << _processusEnfantPid
-            << std::endl;
   _processusEnfantPid = 0;
 }

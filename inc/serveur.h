@@ -471,11 +471,6 @@ public:
                   ImageManager &imageManager, GpioManager &gpio,
                   PhotoresistorManager &photoresistor);
 
-  /// @brief Traite le message 'r' (resolution).Reçoit largeur et hauteur,
-  /// reconfigure la caméra, vide le répertoire.
-  /// @return true si succès, false sinon
-  bool TraiterResolution();
-
   /// @brief Traite le message 'b'. Vérifie l'état du bouton et envoie 'b' ou
   /// 'o'.
   /// @return true si succès, false sinon

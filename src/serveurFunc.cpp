@@ -188,7 +188,6 @@ bool ProtocolHandler::RenseignerSurBouton() {
   return _network.ConfirmerReception();
 }
 
-bool ProtocolHandler::TraiterKill() { return PreparerArret(); }
 bool ProtocolHandler::TraiterResolution() { return ChangerLaResolution(); }
 bool ProtocolHandler::TraiterBouton() { return RenseignerSurBouton(); }
 

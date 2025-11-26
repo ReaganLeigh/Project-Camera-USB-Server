@@ -471,10 +471,6 @@ public:
                   ImageManager &imageManager, GpioManager &gpio,
                   PhotoresistorManager &photoresistor);
 
-  /// @brief Traite le message 'k' (kill). Envoie 'k' en confirmation.
-  /// @return false (arrêt du serveur)
-  bool TraiterKill();
-
   /// @brief Traite le message 'r' (resolution).Reçoit largeur et hauteur,
   /// reconfigure la caméra, vide le répertoire.
   /// @return true si succès, false sinon

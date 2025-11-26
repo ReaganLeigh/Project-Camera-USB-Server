@@ -253,14 +253,8 @@ int ProtocolHandler::ProcessusEnfantAuthentification() {
 
   std::cout << "Client enfant connecté!" << std::endl;
 
-  char resultat = '\0'; // Initialize to null
+  char resultat = '\0';
   int bytesReceived = recv(authClientFd, &resultat, 1, 0);
-
-  std::cout << "DEBUGGING SERVEUR" << std::endl;
-  std::cout << "Bytes reçus: " << bytesReceived << std::endl;
-  std::cout << "Caractère reçu (char): '" << resultat << "'" << std::endl;
-  std::cout << "Caractère reçu (int): " << static_cast<int>(resultat)
-            << std::endl;
 
   close(authClientFd);
   close(authServerFd);
@@ -277,28 +271,23 @@ int ProtocolHandler::ProcessusEnfantAuthentification() {
     std::cerr << "Impossible d'initialiser le buzzer" << std::endl;
     return 1;
   }
-  std::cout << "Valeur du résultat: '" << resultat << "'" << std::endl;
 
   switch (resultat) {
   case 'v':
-    std::cout << ">>> CASE 'v' - VALIDATION <<<" << std::endl;
     std::cout << "Authentification VALIDE - 3 bips courts" << std::endl;
     buzzer.JouerSequenceValidation();
     break;
 
   case 'b':
-    std::cout << ">>> CASE 'b' - BLOCAGE <<<" << std::endl;
     std::cout << "Authentification INVALIDE - 1 bip long" << std::endl;
     buzzer.JouerSequenceBlocage();
     break;
 
   case 'n':
-    std::cout << ">>> CASE 'n' - NO QR <<<" << std::endl;
     std::cout << "Aucun code QR détecté - pas de son" << std::endl;
     break;
 
   default:
-    std::cerr << ">>> CASE DEFAULT - ERREUR <<<" << std::endl;
     std::cerr << "Résultat inconnu: '" << resultat << "'" << std::endl;
     return 1;
   }

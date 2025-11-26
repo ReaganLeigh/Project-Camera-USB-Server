@@ -6,25 +6,21 @@
 int main() {
   ImageManager imageManager{};
   if (!imageManager.CreerRepertoire()) {
-    std::cerr << "Impossible de créer le répertoire images" << std::endl;
     return 1;
   }
   imageManager.ViderRepertoire();
 
   NetworkManager networkManager{};
   if (!networkManager.InitialiserServeur()) {
-    std::cerr << "Impossible d'initialiser le serveur" << std::endl;
     return 1;
   }
 
   if (!networkManager.AccepterClient()) {
-    std::cerr << "Impossible d'accepter la connexion client" << std::endl;
     return 1;
   }
 
   CameraManager cameraManager{};
   if (!cameraManager.Initialiser()) {
-    std::cerr << "Impossible d'ouvrir la caméra" << std::endl;
     return 1;
   }
 

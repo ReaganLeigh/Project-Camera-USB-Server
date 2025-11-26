@@ -34,8 +34,6 @@ bool BuzzerManager::Initialiser() {
 
   std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
-  std::cout << "Buzzer: PWM canal " << PWM_CHANNEL << " exporté" << std::endl;
-
   _initialise = true;
   return true;
 }
@@ -73,8 +71,6 @@ void BuzzerManager::Desactiver() {
       unexportFile.close();
     }
   }
-
-  std::cout << "PWM désactivé" << std::endl;
 }
 
 bool BuzzerManager::Configurer(int frequence, int dutyCycle) {
@@ -125,8 +121,6 @@ void BuzzerManager::JouerSon(int dureeMs) {
 }
 
 void BuzzerManager::JouerSequenceValidation() {
-  std::cout << "Séquence de validation (3 notes)" << std::endl;
-
   for (int i = 0; i < 3; i++) {
     JouerSon(500);
 
@@ -134,12 +128,6 @@ void BuzzerManager::JouerSequenceValidation() {
       std::this_thread::sleep_for(std::chrono::milliseconds(500));
     }
   }
-
-  std::cout << "Séquence de validation terminée" << std::endl;
 }
 
-void BuzzerManager::JouerSequenceBlocage() {
-  std::cout << "Séquence de blocage (1 note longue)" << std::endl;
-  JouerSon(3000);
-  std::cout << "Séquence de blocage terminée" << std::endl;
-}
+void BuzzerManager::JouerSequenceBlocage() { JouerSon(3000); }

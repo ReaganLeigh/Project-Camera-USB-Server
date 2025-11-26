@@ -113,7 +113,6 @@ bool ProtocolHandler::PreparerArret() {
   }
 
   _network.EnvoyerCaractere('k');
-  std::cout << "Arrêt demandé" << std::endl;
   return false;
 }
 

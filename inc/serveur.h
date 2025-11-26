@@ -471,13 +471,6 @@ public:
                   ImageManager &imageManager, GpioManager &gpio,
                   PhotoresistorManager &photoresistor);
 
-  /// @brief Traite le message 'c' (continue).Capture une image, la stocke,
-  /// envoie 'o' et transmet l'image.
-  /// @param derniereImage Référence où stocker l'image capturée
-  /// @param imageMutex Mutex pour protéger l'image
-  /// @return true pour continuer la boucle, false pour arrêter
-  bool TraiterContinue(cv::Mat &derniereImage, std::mutex &imageMutex);
-
   /// @brief Traite le message 'k' (kill). Envoie 'k' en confirmation.
   /// @return false (arrêt du serveur)
   bool TraiterKill();

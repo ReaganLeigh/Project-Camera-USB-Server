@@ -20,7 +20,6 @@ bool CameraManager::Initialiser() {
     std::cerr << "Impossible d'ouvrir la caméra" << std::endl;
     return false;
   }
-  std::cout << "Caméra ouverte avec succès" << std::endl;
 
   ConfigurerResolution(IMAGE_WIDTH_DEFAULT, IMAGE_HEIGHT_DEFAULT);
   return true;
@@ -29,7 +28,6 @@ bool CameraManager::Initialiser() {
 void CameraManager::ConfigurerResolution(int width, int height) {
   _camera.set(cv::CAP_PROP_FRAME_WIDTH, width);
   _camera.set(cv::CAP_PROP_FRAME_HEIGHT, height);
-  std::cout << "Résolution configurée: " << width << "x" << height << std::endl;
 }
 
 bool CameraManager::CapturerImage(cv::Mat &frame) {

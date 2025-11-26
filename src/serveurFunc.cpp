@@ -120,7 +120,6 @@ bool ProtocolHandler::ChangerLaResolution() {
     return _network.SignalerLumiereInsuffisante();
   }
 
-  std::cout << "Changement de résolution autorisé" << std::endl;
   return _network.ConfirmerReception();
 }
 
@@ -145,18 +144,14 @@ bool ProtocolHandler::RenseignerSurBouton() {
   }
 
   if (_gpio.ProcessusEnfantActif()) {
-    std::cout << "Processus enfant actif - bouton ignoré" << std::endl;
     return _network.ConfirmerReception();
   }
 
   if (_gpio.QuelquunAPresse()) {
-    std::cout << "Bouton relâché" << std::endl;
-
     if (!_network.SignalerBoutonPresse()) {
       std::cerr << "Échec d'envoi de l'état du bouton" << std::endl;
       return false;
     }
-    std::cout << "Pression du bouton signalée au client" << std::endl;
 
     auto photoOpt = _camera.PrendrePhoto();
     if (!photoOpt.has_value()) {
@@ -174,8 +169,6 @@ bool ProtocolHandler::RenseignerSurBouton() {
       return false;
     }
 
-    std::cout << "Image envoyée au client pour analyse QR" << std::endl;
-
     pid_t pid = fork();
 
     if (pid < 0) {
@@ -186,9 +179,8 @@ bool ProtocolHandler::RenseignerSurBouton() {
     if (pid == 0) {
       exit(ProcessusEnfantAuthentification());
     }
+
     _gpio.DefinirProcessusEnfant(pid);
-    std::cout << "Processus enfant créé (PID=" << pid
-              << ") pour authentification" << std::endl;
 
     return true;
   }
@@ -206,7 +198,6 @@ bool ProtocolHandler::TraiterResolution() { return ChangerLaResolution(); }
 bool ProtocolHandler::TraiterBouton() { return RenseignerSurBouton(); }
 
 int ProtocolHandler::ProcessusEnfantAuthentification() {
-  std::cout << "Démarrage processus authentification" << std::endl;
   int authServerFd = socket(AF_INET, SOCK_STREAM, 0);
   if (authServerFd == -1) {
     std::cerr << "Échec création socket" << std::endl;
@@ -233,16 +224,11 @@ int ProtocolHandler::ProcessusEnfantAuthentification() {
     return 1;
   }
 
-  std::cout << "Socket bind sur port " << AUTH_PORT << std::endl;
-
   if (listen(authServerFd, 1) < 0) {
     std::cerr << "Échec listen" << std::endl;
     close(authServerFd);
     return 1;
   }
-
-  std::cout << "En attente de connexion sur port " << AUTH_PORT << "..."
-            << std::endl;
 
   int authClientFd = accept(authServerFd, nullptr, nullptr);
   if (authClientFd < 0) {
@@ -250,8 +236,6 @@ int ProtocolHandler::ProcessusEnfantAuthentification() {
     close(authServerFd);
     return 1;
   }
-
-  std::cout << "Client enfant connecté!" << std::endl;
 
   char resultat = '\0';
   int bytesReceived = recv(authClientFd, &resultat, 1, 0);
@@ -264,8 +248,6 @@ int ProtocolHandler::ProcessusEnfantAuthentification() {
     return 1;
   }
 
-  std::cout << "Résultat reçu = '" << resultat << "'" << std::endl;
-
   BuzzerManager buzzer;
   if (!buzzer.Initialiser()) {
     std::cerr << "Impossible d'initialiser le buzzer" << std::endl;
@@ -274,17 +256,14 @@ int ProtocolHandler::ProcessusEnfantAuthentification() {
 
   switch (resultat) {
   case 'v':
-    std::cout << "Authentification VALIDE - 3 bips courts" << std::endl;
     buzzer.JouerSequenceValidation();
     break;
 
   case 'b':
-    std::cout << "Authentification INVALIDE - 1 bip long" << std::endl;
     buzzer.JouerSequenceBlocage();
     break;
 
   case 'n':
-    std::cout << "Aucun code QR détecté - pas de son" << std::endl;
     break;
 
   default:
@@ -292,6 +271,5 @@ int ProtocolHandler::ProcessusEnfantAuthentification() {
     return 1;
   }
 
-  std::cout << "Processus terminé " << std::endl;
   return 0;
 }

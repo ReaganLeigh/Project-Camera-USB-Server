@@ -1,13 +1,15 @@
 /// @file serveur.h
-/// @brief Déclarations des classes et structures pour le serveur de
-/// surveillance vidéo
+/// @brief En-tête principal regroupant les composants du serveur de
+/// surveillance
 /// @authors Reagan Li et Gabriel Suarez Muniz
 /// @date 2025/11/20
-/// @note Système de surveillance vidéo serveur utilisant TCP/IP, OpenCV et
-/// GPIO.Le serveur fonctionne sur Odroid-C2 et capture des images de la caméra
-/// USB pour les transmettre au client. Gère également la détection de
-/// luminosité via photorésistance et le contrôle GPIO des boutons.
+/// @note Contient la classe coordinatrice ProtocolHandler. Inclut les
+/// gestionnaires modulaires: NetworkManager (serveur TCP/IP), CameraManager
+/// (caméra USB), ImageManager (sauvegarde), GpioManager (bouton poussoir),
+/// BuzzerManager (feedback PWM), PhotoresistorManager (détection luminosité).
+/// Gère l'authentification QR code via processus enfants.
 
+#include "serveurBuzzerManager.h"
 #include "serveurCameraManager.h"
 #include "serveurGpioManager.h"
 #include "serveurImageManager.h"
@@ -21,9 +23,6 @@
 #include <thread>
 
 constexpr int AUTH_PORT{4098};
-constexpr const char *PWM_CHIP_PATH{"/sys/class/pwm/pwmchip0"};
-constexpr int PWM_CHANNEL{0};
-constexpr int BUZZER_FREQUENCY{1000};
 
 /// @enum IntentionClient
 /// @brief Énumération des intentions possibles du client
@@ -78,61 +77,6 @@ struct MessageClient {
       return {IntentionClient::Inconnue, c, false};
     }
   }
-};
-
-/// @class BuzzerManager
-/// @brief Gère le contrôle du buzzer via l'interface PWM
-class BuzzerManager {
-public:
-  /// @brief Constructeur par défaut
-  BuzzerManager();
-
-  /// @brief Destructeur - désactive le PWM
-  ~BuzzerManager();
-
-  /// @brief Constructeur de copie supprimé
-  /// @param other Référence vers l'objet à copier
-  BuzzerManager(const BuzzerManager &) = delete;
-
-  /// @brief Opérateur d'assignation supprimé
-  /// @param other Référence vers l'objet à assigner
-  /// @return Référence vers BuzzerManager
-  BuzzerManager &operator=(const BuzzerManager &) = delete;
-
-  /// @brief Initialise le PWM pour le buzzer
-  /// @return true si succès, false sinon
-  bool Initialiser();
-
-  /// @brief Joue une séquence de validation (3 notes de 0.5s avec pause de
-  /// 0.5s)
-  void JouerSequenceValidation();
-
-  /// @brief Joue une séquence de blocage (1 note de 3s)
-  void JouerSequenceBlocage();
-
-private:
-  /// @brief Active le PWM
-  /// @return true si succès, false sinon
-  bool Activer();
-
-  /// @brief Désactive le PWM
-  void Desactiver();
-
-  /// @brief Configure la fréquence et le duty cycle
-  /// @param frequence Fréquence en Hz
-  /// @param dutyCycle Duty cycle en pourcentage (0-100)
-  /// @return true si succès, false sinon
-  bool Configurer(int frequence, int dutyCycle);
-
-  /// @brief Joue un son pendant une durée donnée
-  /// @param dureeMs Durée en millisecondes
-  void JouerSon(int dureeMs);
-
-  /// @brief Indique si le PWM est initialisé
-  bool _initialise;
-
-  /// @brief Indique si le PWM est exporté
-  bool _exporte;
 };
 
 /// @class ProtocolHandler

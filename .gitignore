@@ -2,3 +2,5 @@ Doxygen/
 Build/
 doxygen/
 build/
+.vscode/
+odroid-deploy-gdbserver.sh

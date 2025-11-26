@@ -50,6 +50,7 @@ bool GpioManager::BoutonPresse() {
 
 bool GpioManager::QuelquunAPresse() { return BoutonPresse(); }
 bool GpioManager::EstDisponible() const { return _gpioDisponible; }
+
 void GpioManager::ThreadSurveillance(ImageManager &imageManager,
                                      cv::Mat &derniereImage,
                                      std::mutex &imageMutex) {
@@ -87,10 +88,13 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
 
     if (etatActuel != dernierEtat) {
       if (maintenant - dernierChangement > tempsDebounce) {
-        if (etatActuel == 1) {
+        if (etatActuel == 0 && dernierEtat == 1) {
+          std::cout << "Bouton pesé" << std::endl;
+        } else if (etatActuel == 1 && dernierEtat == 0) {
+          std::cout << "Bouton relâché" << std::endl;
+
           std::lock_guard<std::mutex> lock(_boutonMutex);
           _boutonEnfonce = true;
-          std::cout << "Bouton pesé " << std::endl;
 
           {
             std::lock_guard<std::mutex> imgLock(imageMutex);
@@ -102,6 +106,7 @@ void GpioManager::ThreadSurveillance(ImageManager &imageManager,
             }
           }
         }
+
         dernierEtat = etatActuel;
         dernierChangement = maintenant;
       }

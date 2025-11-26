@@ -54,7 +54,7 @@ int main() {
         messageOpt.value(), derniereImage, imageMutex);
   }
 
-  std::cout << "Arrêt demandé" << std::endl;
+  std::cout << "Programme terminé" << std::endl;
   gpioManager.ArreterSurveillance();
   return 0;
 }

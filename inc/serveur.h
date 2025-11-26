@@ -8,6 +8,7 @@
 /// USB pour les transmettre au client. Gère également la détection de
 /// luminosité via photorésistance et le contrôle GPIO des boutons.
 
+#include "serveurCameraManager.h"
 #include "serveurNetworkManager.h"
 #include <mutex>
 #include <opencv2/opencv.hpp>
@@ -16,9 +17,6 @@
 #include <sys/types.h>
 #include <thread>
 
-constexpr int IMAGE_WIDTH_DEFAULT{800};
-constexpr int IMAGE_HEIGHT_DEFAULT{600};
-constexpr int CAMERA_ID{0};
 constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr const char *GPIO_CHIP{"gpiochip1"};
 constexpr unsigned int BUTTON_LINE{92};
@@ -84,48 +82,6 @@ struct MessageClient {
       return {IntentionClient::Inconnue, c, false};
     }
   }
-};
-
-/// @class CameraManager
-/// @brief Gère l'ouverture, configuration et capture d'images depuis la caméra
-class CameraManager {
-public:
-  /// @brief Constructeur par défaut
-  CameraManager();
-
-  /// @brief Destructeur - ferme la caméra
-  ~CameraManager();
-
-  /// @brief Constructeur de copie supprimé
-  /// @param other Référence vers l'objet à copier
-  CameraManager(const CameraManager &) = delete;
-
-  /// @brief Opérateur d'assignation supprimé
-  /// @param other Référence vers l'objet à assigner
-  /// @return Référence vers CameraManager
-  CameraManager &operator=(const CameraManager &) = delete;
-
-  /// @brief Ouvre la caméra et configure la résolution par défaut.
-  /// @return true si succès, false sinon
-  bool Initialiser();
-
-  /// @brief Configure la résolution de capture.
-  /// @param width Largeur en pixels
-  /// @param height Hauteur en pixels
-  void ConfigurerResolution(int width, int height);
-
-  /// @brief Capture une image depuis la caméra.
-  /// @param frame Référence où stocker l'image capturée
-  /// @return true si succès, false sinon
-  bool CapturerImage(cv::Mat &frame);
-
-  /// @brief Prend une photo et la retourne
-  /// @return L'image capturée, ou std::nullopt si erreur
-  std::optional<cv::Mat> PrendrePhoto();
-
-private:
-  /// @brief Objet de capture vidéo OpenCV
-  cv::VideoCapture _camera;
 };
 
 /// @class ImageManager

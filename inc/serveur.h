@@ -7,8 +7,8 @@
 /// GPIO.Le serveur fonctionne sur Odroid-C2 et capture des images de la caméra
 /// USB pour les transmettre au client. Gère également la détection de
 /// luminosité via photorésistance et le contrôle GPIO des boutons.
-
 #include "serveurCameraManager.h"
+#include "serveurImageManager.h"
 #include "serveurNetworkManager.h"
 #include <mutex>
 #include <opencv2/opencv.hpp>
@@ -17,7 +17,6 @@
 #include <sys/types.h>
 #include <thread>
 
-constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr const char *GPIO_CHIP{"gpiochip1"};
 constexpr unsigned int BUTTON_LINE{92};
 constexpr const char *PHOTORESISTOR_PATH{
@@ -82,33 +81,6 @@ struct MessageClient {
       return {IntentionClient::Inconnue, c, false};
     }
   }
-};
-
-/// @class ImageManager
-/// @brief Gère la création du répertoire images et la sauvegarde des captures.
-/// Maintient un compteur d'images et assure la gestion du système de fichiers.
-class ImageManager {
-public:
-  /// @brief Constructeur par défaut.
-  ImageManager();
-
-  /// @brief Crée le répertoire images s'il n'existe pas.
-  /// @return true si succès ou si le répertoire existe déjà, false sinon
-  bool CreerRepertoire() const;
-
-  /// @brief Vide le contenu du répertoire images.
-  /// @return true si succès, false sinon
-  bool ViderRepertoire() const;
-
-  /// @brief Sauvegarde une image au format PNG.Nomme le fichier "image-N.png"
-  /// où N est le compteur actuel.Incrémente le compteur uniquement si la
-  /// sauvegarde réussit.
-  /// @param image L'image à sauvegarder
-  void SauvegarderImage(const cv::Mat &image);
-
-private:
-  /// @brief Compteur pour nommer les images (image-N.png)
-  int _compteurImages;
 };
 
 /// @class GpioManager

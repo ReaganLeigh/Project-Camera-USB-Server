@@ -471,11 +471,6 @@ public:
                   ImageManager &imageManager, GpioManager &gpio,
                   PhotoresistorManager &photoresistor);
 
-  /// @brief Traite le message 'b'. Vérifie l'état du bouton et envoie 'b' ou
-  /// 'o'.
-  /// @return true si succès, false sinon
-  bool TraiterBouton();
-
   /// @brief Répond au message reçu du client
   /// @param message Le message interprété
   /// @param derniereImage Référence vers l'image courante

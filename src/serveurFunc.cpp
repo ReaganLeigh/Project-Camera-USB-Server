@@ -188,8 +188,6 @@ bool ProtocolHandler::RenseignerSurBouton() {
   return _network.ConfirmerReception();
 }
 
-bool ProtocolHandler::TraiterBouton() { return RenseignerSurBouton(); }
-
 int ProtocolHandler::ProcessusEnfantAuthentification() {
   int authServerFd = socket(AF_INET, SOCK_STREAM, 0);
   if (authServerFd == -1) {

@@ -17,7 +17,8 @@ ProtocolHandler::ProtocolHandler(NetworkManager &network, CameraManager &camera,
                                  ImageManager &imageManager, GpioManager &gpio,
                                  PhotoresistorManager &photoresistor)
     : _network{network}, _camera{camera}, _imageManager{imageManager},
-      _gpio{gpio}, _photoresistor{photoresistor}, _cyclesRestants{0} {}
+      _gpio{gpio}, _photoresistor{photoresistor}, _cyclesRestants{0},
+      _etaitLumiereInsuffisante{false} {}
 
 bool ProtocolHandler::RepondreAuMessage(const MessageClient &message,
                                         cv::Mat &derniereImage,
@@ -50,6 +51,7 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
 
   if (_cyclesRestants > 0) {
     _cyclesRestants--;
+    _etaitLumiereInsuffisante = true;
 
     if (_cyclesRestants == 0 && _photoresistor.MaxIterationsAtteint()) {
       std::cout << "Mise à l'arrêt d'urgence" << std::endl;
@@ -72,6 +74,7 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
     int delai = _photoresistor.ObtenirDelaiActuel();
     std::cout << "Lumiere insuffisante : delai " << delai << " s" << std::endl;
     _cyclesRestants = delai * 33;
+    _etaitLumiereInsuffisante = true;
 
     _photoresistor.IterationSuivante();
 
@@ -85,6 +88,14 @@ bool ProtocolHandler::EnvoyerUneImage(cv::Mat &derniereImage,
 
   _photoresistor.ReinitialiserIterations();
   _cyclesRestants = 0;
+
+  if (_etaitLumiereInsuffisante) {
+    cv::Mat dummy;
+    for (int i = 0; i < 5; i++) {
+      _camera.CapturerImage(dummy);
+    }
+    _etaitLumiereInsuffisante = false;
+  }
 
   auto photoOpt = _camera.PrendrePhoto();
   if (!photoOpt.has_value()) {

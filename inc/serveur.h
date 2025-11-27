@@ -122,6 +122,8 @@ private:
   /// @brief Nombre de cycles restants avant vérification
   int _cyclesRestants;
 
+  bool _etaitLumiereInsuffisante;
+
   /// @brief Envoie une image au client
   /// @param derniereImage Référence vers l'image à envoyer
   /// @param imageMutex Mutex pour protéger l'image

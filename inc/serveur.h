@@ -122,6 +122,8 @@ private:
   /// @brief Nombre de cycles restants avant vérification
   int _cyclesRestants;
 
+  /// @brief Permet de vérifier si dans un état ou la lumière est insuffisant
+  /// pour le buffer
   bool _etaitLumiereInsuffisante;
 
   /// @brief Envoie une image au client
